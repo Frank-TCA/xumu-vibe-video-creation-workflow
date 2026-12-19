@@ -136,11 +136,11 @@ def validate(storyboard, beatgrid=None):
         if len(set(sizes)) < 3:
             errs.append("Need at least 3 distinct shot_size values across the storyboard (got %d)." % len(set(sizes)))
         if len(set(comps)) < 3:
-            errs.append("Need at least 3 distinct composition values across the storyboard (got %d)." % len(set(comps)))
+            warnings.append("Director review: Need at least 3 distinct composition values across the storyboard (got %d)." % len(set(comps)))
     if max_run(sizes) > 2:
-        errs.append("Same shot_size repeated more than 2 times consecutively (run=%d)." % max_run(sizes))
+        warnings.append("Director review: Same shot_size repeated more than 2 times consecutively (run=%d)." % max_run(sizes))
     if max_run(comps) > 2:
-        errs.append("Same composition repeated more than 2 times consecutively (run=%d)." % max_run(comps))
+        warnings.append("Director review: Same composition repeated more than 2 times consecutively (run=%d)." % max_run(comps))
 
     sym_shots = [s.get("memory_symbol_ref") for s in shots if isinstance(s, dict) and s.get("memory_symbol_ref")]
     sym_counts = Counter(sym_shots)

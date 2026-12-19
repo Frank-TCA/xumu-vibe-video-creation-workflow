@@ -1,18 +1,14 @@
 {
-  "schema_version": "2.2.1",
-  "project": "example",
-  "brief_confirmed": true,
-  "auto_continue": true,
-  "current_stage": "3",
-  "target_stage": "10",
-  "gate3_mode": "ready",
+  "schema_version": "2.4.0",
+  "current_stage": 0,
+  "current_round": "round-01",
+  "target_stage": 10,
+  "pending_gate": "gate0",
+  "brief_confirmed": false,
+  "auto_continue": false,
   "stop_only_on": [
     "user_gate_confirmation",
     "explicit_user_instruction",
     "true_blocker"
-  ],
-  "auto_decisions": [],
-  "true_blocker": null,
-  "notes": "阶段2 brief 确认后 auto_continue=true：自动连续完成当前阶段并推进到下一个正式关口；阶段中途不得退出/半途而废；到关口3/4/5发回执并请用户确认，等用户回复；用户确认后立即自动进入下一阶段。pending_gate 记录当前等待的关口，用户确认后清空并前进；只有正式关口/用户明确指令/真实阻断可停。",
-  "pending_gate": "gate3"
+  ]
 }

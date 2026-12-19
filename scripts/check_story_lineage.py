@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Validate story lineage across stage-1 story_actions → stage-3 dramatization_plan → storyboard (v2.3.0).
+"""Validate story lineage across stage-1 story_actions → stage-3 dramatization_plan → storyboard (v2.4.0).
 
-Guarantees the approved stage-1 story beats are the same beats acted in stage 3:
+Check structure and the preservation of locked fields, not visual or semantic truth:
   * ordered beat_id list identical between story_actions and dramatization_plan;
   * beat_function identical for every beat;
   * every dramatization beat has actor/desire/obstacle/visible_action/reaction/
@@ -9,37 +9,28 @@ Guarantees the approved stage-1 story beats are the same beats acted in stage 3:
   * storyboard shots' dramatization_ref exactly equals the plan mapping;
   * each storyboard shot is mapped to exactly one beat and every beat has shots;
   * visible_action / consequence are not silently replaced by unrelated text
-    (token overlap guard for Chinese/English; low threshold so legitimate rewrites pass).
+    (approved declarations remain immutable, elaborations belong in the shot fields).
 
 Usage:
     python scripts/check_story_lineage.py project/01_rewrite/story_actions.json --dramatization project/02_story/dramatization_plan.json --storyboard project/02_story/storyboard.json
 """
 import argparse
 import json
-import re
 import sys
-from difflib import SequenceMatcher
+import unicodedata
 from pathlib import Path
 
 
-def tokens(s):
-    if not isinstance(s, str):
-        return set()
-    # split CJK characters and latin/digit words; function words ignored for overlap guard
-    cjk = re.findall(r"[\u4e00-\u9fff]", s)
-    words = re.findall(r"[A-Za-z0-9]{2,}", s.lower())
-    stop = set("的了是在和与及或把被就都而也不很又还为了中上下里来去着过对向于等与一个")
-    return {c for c in cjk if c not in stop} | set(words)
+def normalized(value):
+    # Preserve negations, punctuation and token boundaries (e.g. "1 2" != "12").
+    if not isinstance(value, str):
+        return ""
+    return " ".join(unicodedata.normalize("NFC", value).split())
 
 
-def similar(a, b, threshold=0.20):
-    """True if token overlap or difflib ratio meets a permissive lineage threshold."""
-    ta, tb = tokens(a), tokens(b)
-    if not ta or not tb:
-        return True  # never fail solely on empty tokenization; fields checked elsewhere
-    overlap = len(ta & tb) / max(1, min(len(ta), len(tb)))
-    ratio = SequenceMatcher(None, str(a), str(b)).ratio()
-    return overlap >= 0.35 or ratio >= 0.35
+def similar(a, b):
+    """Compare locked declarations. Token overlap missed reversed outcomes."""
+    return bool(normalized(a)) and normalized(a) == normalized(b)
 
 
 def validate(story_actions, dramatization, storyboard=None):
@@ -50,6 +41,14 @@ def validate(story_actions, dramatization, storyboard=None):
         return ["dramatization_plan.beats missing"], warnings
     a_beats = story_actions["beats"]
     d_beats = dramatization["beats"]
+    for label, beats in (("story_actions", a_beats), ("dramatization", d_beats)):
+        ids = [b.get("beat_id") for b in beats if isinstance(b, dict)]
+        if not ids or len(ids) != len(beats) or not all(normalized(v) for v in ids) or len(set(ids)) != len(ids):
+            return [label + ": empty or duplicate beat_id or invalid beat"], warnings
+    for b in d_beats:
+        shots = b.get("shots")
+        if not isinstance(shots,list) or not shots or not all(normalized(s) for s in shots):
+            return ["dramatization: missing or invalid shots for "+b["beat_id"]], warnings
     if len(a_beats) != len(d_beats):
         errs.append("beat count differs: story_actions=%d vs dramatization_plan=%d (approved story must be the same acted story)" % (len(a_beats), len(d_beats)))
     for i in range(min(len(a_beats), len(d_beats))):
@@ -61,29 +60,26 @@ def validate(story_actions, dramatization, storyboard=None):
             errs.append("%s: beat_id changed from stage1 to stage3" % tag)
         if a.get("beat_function") != d.get("beat_function"):
             errs.append("%s: beat_function changed from stage1 %r to stage3 %r" % (tag, a.get("beat_function"), d.get("beat_function")))
-        # moderate semantic lineage: core acted fields must not be replaced by unrelated copy
-        for af, df in [("visible_action", "visible_action"), ("consequence", "consequence"), ("before_state", "before_state"), ("after_state", "after_state")]:
-            av, dv = a.get(af, ""), d.get(df, "")
-            if isinstance(av, str) and isinstance(dv, str) and av.strip() and dv.strip():
-                if not similar(av, dv):
-                    errs.append("%s: %s in stage3 is unrelated to approved stage1 text (possible story drift): %r → %r" % (tag, af, av[:50], dv[:50]))
-        # causal chain field check (new story_actions cause/answer fields when present)
-        if d.get("beat_id") and a.get("beat_id") and d.get("beat_id") == a.get("beat_id"):
-            if a.get("causes_next") and a.get("causes_next") != "END":
-                nxt = a["causes_next"]
-                ids = [b.get("beat_id") for b in a_beats]
-                if nxt not in ids:
-                    warnings.append("%s: causes_next=%r not found in story_actions beat ids" % (tag, nxt))
+        for key in ("visible_action", "consequence", "before_state", "after_state"):
+            if not similar(a.get(key), d.get(key)):
+                errs.append(f"{tag}: locked {key} changed. Preserve approved wording, "
+                            "elaborate in shots or return to rewrite confirmation.")
+        if "causes_next" in a:
+            expected = a_beats[i+1]["beat_id"] if i+1 < len(a_beats) else "END"
+            if a["causes_next"] != expected:
+                errs.append(f"{tag}: causes_next must be {expected}")
     # storyboard mapping
     if storyboard is not None:
         shots = storyboard.get("shots") if isinstance(storyboard, dict) else None
         if not isinstance(shots, list):
             errs.append("storyboard.shots missing")
         else:
+            if not shots or not all(isinstance(s, dict) and normalized(s.get("shot_id")) for s in shots):
+                return errs + ["storyboard has missing or invalid shot_id"], warnings
             beat_map = {}
             for d in d_beats:
                 if isinstance(d, dict):
-                    for sid in (d.get("shots") or []):
+                    for sid in d["shots"] if isinstance(d.get("shots"), list) else []:
                         if sid in beat_map:
                             errs.append("storyboard shot %s mapped to multiple beats (%s, %s)" % (sid, beat_map[sid], d.get("beat_id")))
                         beat_map[sid] = d.get("beat_id")
@@ -97,6 +93,8 @@ def validate(story_actions, dramatization, storyboard=None):
                     errs.append("storyboard %s missing dramatization_ref" % sid)
                 elif beat_map.get(sid) != ref:
                     errs.append("storyboard %s dramatization_ref=%r but plan maps shot to %r" % (sid, ref, beat_map.get(sid)))
+            if len(sb_ids) != len(set(sb_ids)) or sb_ids != list(beat_map):
+                errs.append("storyboard must cover every mapped shot exactly once in beat order")
             for sid, bid in beat_map.items():
                 if sid not in sb_ids:
                     errs.append("dramatization beat %s references missing storyboard shot %s" % (bid, sid))

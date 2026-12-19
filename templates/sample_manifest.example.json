@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.4.0",
+  "round": "round-01",
+  "scope": "sample",
+  "outputs": [
+    {
+      "id": "A",
+      "storyboard": "02_story/storyboard.json",
+      "trace": "07_qa/round-01/A/render_trace.json",
+      "audit": "07_qa/round-01/A/anti_ppt_audit.json",
+      "measured": "07_qa/round-01/A/measured_metrics.json",
+      "video": "03_preview/round-01/sample_first5.mp4",
+      "check": "03_preview/round-01/check.md"
+    },
+    {
+      "id": "B",
+      "storyboard": "02_story/storyboard_B.json",
+      "trace": "07_qa/round-01/B/render_trace.json",
+      "audit": "07_qa/round-01/B/anti_ppt_audit.json",
+      "measured": "07_qa/round-01/B/measured_metrics.json",
+      "video": "03_preview/round-01/sample_first5_B.mp4",
+      "check": "03_preview/round-01/check_B.md"
+    }
+  ]
+}

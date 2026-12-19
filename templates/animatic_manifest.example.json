@@ -1,11 +1,16 @@
 {
-  "schema_version": "2.3.0",
+  "schema_version": "2.4.0",
   "project": "example",
   "segments": [
-    {"segment_id": "A", "label": "开场前5镜", "start_s": 0.0, "end_s": 5.0, "file": "02_story/animatic/animatic_A_first5.mp4", "shots": ["S01", "S02", "S03", "S04", "S05"]},
-    {"segment_id": "B", "label": "首高潮", "start_s": 8.0, "end_s": 12.0, "file": "02_story/animatic/animatic_B_climax.mp4", "shots": ["S05", "S06", "S07"]},
-    {"segment_id": "C", "label": "中段5–8s", "start_s": 16.0, "end_s": 22.0, "file": "02_story/animatic/animatic_C_mid.mp4", "shots": ["S08", "S09", "S10"]},
-    {"segment_id": "D", "label": "收尾", "start_s": 26.0, "end_s": 30.0, "file": "02_story/animatic/animatic_D_ending.mp4", "shots": ["S05"]}
+    {"segment_id": "A", "role":"opening", "label": "开场前5镜", "start_s": 0, "end_s": 12, "file": "02_story/animatic/animatic_A_first5.mp4", "shots": ["S01", "S02", "S03", "S04", "S05"]},
+    {"segment_id": "B", "role":"climax", "label": "首高潮", "start_s": 4, "end_s": 8, "file": "02_story/animatic/animatic_B_climax.mp4", "shots": ["S03", "S04"]},
+    {"segment_id": "C", "role":"middle", "label": "中段", "start_s": 6, "end_s": 12, "file": "02_story/animatic/animatic_C_mid.mp4", "shots": ["S04", "S05"]},
+    {"segment_id": "D", "role":"ending", "label": "收尾", "start_s": 12, "end_s": 18, "file": "02_story/animatic/animatic_D_ending.mp4", "shots": ["S06", "S07"]}
   ],
-  "notes": "v2.3.0: stage 3 must produce real playable animatic videos (or frame-sequence + MP4) before gate 3; paths are project-relative. Gate 3 receipt must link these files + key storyboard stills so user reviews motion, not only markdown tables."
+  "key_stills": [
+    "02_story/animatic/key_01.png", "02_story/animatic/key_02.png",
+    "02_story/animatic/key_03.png", "02_story/animatic/key_04.png",
+    "02_story/animatic/key_05.png", "02_story/animatic/key_06.png"
+  ],
+  "notes": "18 秒回归样例。实际区间与镜号以当前分镜为准。填写相对项目根目录的媒体路径。"
 }

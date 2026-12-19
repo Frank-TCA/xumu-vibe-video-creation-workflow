@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.4.0",
+  "claim": "两端通电并不能保证消息可以往返。",
+  "wrong_reading": "机房停电",
+  "disproof": "两岸风扇、常亮电源灯与机房照明始终不变。",
+  "captions": [
+    {
+      "id": "R01",
+      "text": "两边都在运转。",
+      "start_s": 0,
+      "end_s": 4
+    },
+    {
+      "id": "R02",
+      "text": "为什么收不到回信？",
+      "start_s": 4,
+      "end_s": 8
+    },
+    {
+      "id": "R03",
+      "text": "接头还差最后一截。",
+      "start_s": 8,
+      "end_s": 12
+    },
+    {
+      "id": "R04",
+      "text": "连上，才等得到回信。",
+      "start_s": 12,
+      "end_s": 18
+    }
+  ],
+  "events": [
+    {
+      "shot_id": "S05",
+      "trigger": "手指推合接头",
+      "result": "白环通过接缝",
+      "trigger_s": 8,
+      "result_s": 10,
+      "without_trigger": "白环停在缝前，接收端空槽保持空白。",
+      "risk": "手指会遮住接缝",
+      "trial": "先用侧光和剖面试拍手指压合的一秒，核对三帧。"
+    },
+    {
+      "shot_id": "S07",
+      "trigger": "金色回执补上缺角",
+      "result": "排队的环继续前行",
+      "trigger_s": 14,
+      "result_s": 16,
+      "without_trigger": "发送槽不闭合，队列保持阻塞。",
+      "risk": "去向和回程可能混淆",
+      "trial": "在无字预演中确认回执向左，与去向相反。"
+    }
+  ]
+}

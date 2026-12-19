@@ -1,22 +1,22 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "2.4.0",
   "project": "example",
   "narrative": {
-    "premise": "大家以为知识短片是把文章配上动画；但真相是，没有冲突和记忆符号的画面只会变成会动的 PPT；因为观众只为可复述的故事和情绪留下，所以必须用七拍叙事弧线 + 镜头/声音把它演出来；如果你正在做知识视频，记住：先让故事立住，再让画面有立体和电影感。",
-    "protagonist": "正在做知识视频的创作者 / 被知识焦虑困住的观众",
-    "desire": "做出一条能被看完、记住并转发的知识短片",
-    "obstacle": "把文章逐句搬上屏的 PPT 思维",
-    "stakes": "观众 3 秒划走，只留下满满信息却没有情绪与记忆",
+    "premise": "两岸机房都通电，测试消息却到不了对岸。接通链路后，缺角白环抵达对岸，金色回执沿原路回到手边。",
+    "protagonist": "等待回执的值班员",
+    "desire": "确认消息可到达对岸",
+    "obstacle": "接头有缝隙",
+    "stakes": "测试消息收不到回执，后面的任务无法继续。",
     "beats": [
       {
         "index": 1,
         "beat": "hook",
         "label": "Hook 钩子",
-        "start_sec": 0.0,
-        "end_sec": 1.0,
+        "start_sec": 0,
+        "end_sec": 2,
         "emotion": 4,
-        "purpose": "反常识/冲突停住",
-        "copy": "你以为视频没火是因为不够酷？真正让人划走的是没有故事。",
+        "purpose": "任务进入等待",
+        "copy": "两边都在运转。",
         "shot_ids": [
           "S01"
         ]
@@ -25,11 +25,11 @@
         "index": 2,
         "beat": "normal",
         "label": "常态/代入",
-        "start_sec": 1.0,
-        "end_sec": 2.5,
+        "start_sec": 2,
+        "end_sec": 4,
         "emotion": 3,
-        "purpose": "建立旧认知与承诺/悬念",
-        "copy": "大家把文案逐句配图，看起来很满——观众却记不住任何东西。",
+        "purpose": "两端各自供电正常",
+        "copy": "两边都在运转。",
         "shot_ids": [
           "S02"
         ]
@@ -38,11 +38,11 @@
         "index": 3,
         "beat": "conflict",
         "label": "冲突/打破",
-        "start_sec": 2.5,
-        "end_sec": 3.5,
+        "start_sec": 4,
+        "end_sec": 6,
         "emotion": 5,
-        "purpose": "8.6s 点题，给出核心命题",
-        "copy": "爆款不是信息更多，而是记忆更强。",
+        "purpose": "发送端收不到回执",
+        "copy": "为什么收不到回信？",
         "shot_ids": [
           "S03"
         ]
@@ -51,53 +51,52 @@
         "index": 4,
         "beat": "escalation",
         "label": "升级/代价",
-        "start_sec": 3.5,
-        "end_sec": 5.0,
+        "start_sec": 6,
+        "end_sec": 8,
         "emotion": 4,
-        "purpose": "代价/open loop：没有冲突和代价，观众就不会等答案",
-        "copy": "如果开头没有制造损失与疑问，後面再漂亮也只是装饰。",
+        "purpose": "停顿影响了后续任务",
+        "copy": "为什么收不到回信？",
         "shot_ids": [
-          "S03"
+          "S04"
         ]
       },
       {
         "index": 5,
         "beat": "evidence",
         "label": "机制与画面证据",
-        "start_sec": 5.0,
-        "end_sec": 7.0,
-        "emotion": 4,
-        "purpose": "因果机制与可见证据",
-        "copy": "因为冲突→升级→证据→顿悟→回扣，所以观众愿意等答案。",
+        "start_sec": 8,
+        "end_sec": 12,
+        "emotion": 5,
+        "purpose": "消息可以继续向前",
+        "copy": "接头还差最后一截。",
         "shot_ids": [
-          "S03",
-          "S04"
+          "S05"
         ]
       },
       {
         "index": 6,
         "beat": "insight",
         "label": "顿悟/记忆句",
-        "start_sec": 7.0,
-        "end_sec": 8.8,
-        "emotion": 5,
-        "purpose": "金句与情感峰值",
-        "copy": "故事感来自冲突，电影感来自镜头和声音，记忆点来自重复出现的符号。",
+        "start_sec": 12,
+        "end_sec": 14,
+        "emotion": 3,
+        "purpose": "对岸已收到消息",
+        "copy": "连上，才等得到回信。",
         "shot_ids": [
-          "S04"
+          "S06"
         ]
       },
       {
         "index": 7,
         "beat": "action",
         "label": "回扣/行动",
-        "start_sec": 8.8,
-        "end_sec": 10.0,
+        "start_sec": 14,
+        "end_sec": 18,
         "emotion": 4,
-        "purpose": "回扣开头符号 + CTA",
-        "copy": "先找到值得被记住的故事，再让镜头把它演出来。",
+        "purpose": "等待解除，两端形成往返通信",
+        "copy": "连上，才等得到回信。",
         "shot_ids": [
-          "S05"
+          "S07"
         ]
       }
     ],
@@ -105,9 +104,9 @@
       {
         "id": "F1",
         "setup_shot": "S01",
-        "question": "为什么画面很酷却没人看完？",
-        "payoff_shot": "S04",
-        "payoff": "记忆符号聚合为结论"
+        "question": "是否收到测试消息？",
+        "payoff_shot": "S07",
+        "payoff": "发送槽闭合，队列恢复移动"
       }
     ],
     "tension_curve": [
@@ -115,89 +114,67 @@
       3,
       5,
       4,
-      4,
       5,
+      3,
       4
     ]
   },
   "memory_symbol": {
-    "name": "知识晶体",
-    "before": "完整闭合晶体",
-    "transformation": "裂开为三块 → 化为数据图 → 聚合为光点",
-    "after": "闭合为签名印记",
+    "name": "带缺角的白环",
+    "before": "白环离开发送槽",
+    "transformation": "白环停在接头缺口，接通后抵达对岸",
+    "after": "回执补回缺角，发送槽闭合",
     "appearances": [
       {
         "shot_id": "S01",
-        "state": "初始"
-      },
-      {
-        "shot_id": "S04",
-        "state": "变形/顿悟"
+        "state": "白环离槽"
       },
       {
         "shot_id": "S05",
-        "state": "回报"
+        "state": "白环越过已接合的接口"
+      },
+      {
+        "shot_id": "S07",
+        "state": "发送槽闭合，队列继续移动"
       }
     ],
-    "screenshot_frame": "S05 结尾印记+回扣金句",
-    "catchphrase": "先让故事立住，再让画面有立体和电影感。"
+    "screenshot_frame": "S07 回执补上缺角",
+    "catchphrase": "连上，才等得到回信。"
   },
   "visual_grammar": {
-    "rhythm_policy": "三幕递进·疏密相间；开场 1.6–2.2s/镜、展开 2.5–3.5s、爆点 1.2–2.0s、收束 2.5–4.5s；每 1.5–3s 可见变化；每 20–30s 主转场；每 10–15s 新悬念/证据/转折或奖励",
+    "rhythm_policy": "每小节起点安排切镜或关键动作，接合与回执各留两小节",
     "motion_policy": "每镜 motion_layers ≥2；入场后持续层不停；不堆超 3 同屏层次",
-    "camera_policy": "推近揭示、拉远建场、视差横移、低机位、俯冲、环绕；≥60% 镜头主动运镜；连续固定机位 ≤1 镜",
-    "transition_policy": "硬切卡拍为主 + match-cut + 主转场 shader/穿越；同类型连续≤2；主转场配 whoosh/riser",
+    "camera_policy": "近岸到对岸向右，回执向左，接合瞬间拉焦",
+    "transition_policy": "跟随运动方向切镜，回执逆行才切换方向",
     "hero_shot_ids": [
-      "S03",
-      "S04",
-      "S05"
+      "S05",
+      "S07"
     ],
     "look_kit_refs": [
-      "lookkit/crystal-split",
-      "lookkit/data-grow",
-      "lookkit/hero-camera"
+      "lookkit/ring"
     ]
   },
   "cinematic_depth": {
-    "spatial_depth": "2.5D 分层视差 + 3D 光点",
+    "spatial_depth": "2.5D 前中后景视差",
     "depth_layers_min": 3,
     "depth_cue_shot_ratio_target": 0.6,
     "hero_shot_interval_sec": 30,
     "flat_light_run_max": 2,
-    "lighting": "冷青侧逆光+轮廓光+体积雾，数据峰值瞬间暖色光晕；结尾暖色收束",
-    "lens_policy": "开场 35mm 略广角/浅景深；证据 50mm；拆解 85mm 压缩空间；峰值 35mm+强光晕；结尾 50mm 缓拉",
+    "lighting": "保留机房灯排亮度，日落侧光穿过接缝",
+    "lens_policy": "两岸24mm，机房50mm，接口100mm",
     "depth_cues": [
-      "前景悬浮碎片",
+      "栏杆遮挡",
       "分层视差",
-      "浅景深/焦外",
-      "体积光/光束",
-      "尺度对比"
+      "焦点从手指到接口"
     ],
     "rules": "所有镜头填 lighting 与 lens；连续平光/无景深/无运动层不超过 2 镜；每 30s 至少 1 个 hero 镜头"
   },
   "sound_design": {
-    "sfx_layers": [
-      "transition: whoosh/riser",
-      "visual_peak: hit/impact",
-      "action: foley",
-      "ambient/quiet: air"
-    ],
-    "per_beat_max_primary_sfx": 2,
-    "mix_policy": "有口播时人声约 -16 LUFS、BGM 闪避到 -24 LUFS 以下；无口播时 BGM/SFX 承担节奏与情绪；成片 -14 LUFS / -1 dBTP",
-    "sfx": [
-      {
-        "type": "whoosh",
-        "time_sec": 0.0,
-        "downbeat_index": 0,
-        "bus": "sfx"
-      },
-      {
-        "type": "impact",
-        "time_sec": 8.0,
-        "downbeat_index": 4,
-        "bus": "sfx"
-      }
-    ]
+    "sfx_enabled": false,
+    "sfx_layers": [],
+    "sfx": [],
+    "per_beat_max_primary_sfx": 0,
+    "mix_policy": "仅保留 BGM，无口播无音效。重拍在接口闭合时突出。"
   },
   "mode_grammar": {
     "voice_mode": "no_voice",

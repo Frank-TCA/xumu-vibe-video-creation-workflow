@@ -1,20 +1,7 @@
 #!/usr/bin/env python3
-"""Validate anti-pseudo-PPT audit + renderer implementation trace (workflow 7.2, v2.0.0).
-
-v2.0.0 closes the self-report loopholes:
-  * audit hashes must match the actual storyboard.json / render_trace.json (and
-    video_feel_report.json when supplied);
-  * per-shot renderer trace must carry instrumentation evidence + consumed_evidence
-    for every critical storyboard field, renderer_files, proof_refs, boundary frames;
-  * audit must contain a structured independent_review + muted_review artifact;
-  * trace shots cross-check dramatization_plan and storyboard refs/shot ids;
-  * with --project-root, referenced evidence files must exist and scene_cuts hash must match;
-  * thresholds are tightened (v2.0.0) to avoid "template/light decoration" passing.
-
-Usage:
-    python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json --dramatization templates/dramatization_plan.example.json
-    python scripts/check_anti_ppt.py project/07_qa/anti_ppt_audit.json --trace project/07_qa/render_trace.json --storyboard project/02_story/storyboard.json --dramatization project/02_story/dramatization_plan.json --video-feel project/07_qa/video_feel_report.json --project-root project
-"""
+"""Check renderer evidence. Use check_project_bundle for real deliverables."""
+from audit_evidence import validate_trace
+from workflow_runtime import local, read
 import argparse
 import hashlib
 import json
@@ -28,31 +15,7 @@ BY_CONSTRUCTION = {"by construction", "by_construction", "自报", "self-reporte
 TEXT_BANNED_PREFIXES = ("字幕", "文字", "标题", "旁白", "口播", "纯文字")
 ENGINES = {"hyperframes", "remotion", "threejs", "three.js", "blender", "canvas2d", "canvas25d", "webgl", "webgpu", "gsap", "svg", "fframes", "kinetograph", "videoflow", "other"}
 
-# v2.0.0 tightened thresholds
-TH = {
-    "max_template_share": 0.25,
-    "pure_text_card": 0.15,
-    "background_only": 0.20,
-    "hero_motion": 0.60,
-    "boundary_match": 0.85,
-    "depth_avg": 3.0,
-    "depth_min": 3.0,
-    "dramatized_shot": 0.75,
-    "headline_card": 0.12,
-    "visible_gap_s": 10.0,
-    "video_feel": 85.0,
-}
-# v2.3.0: thresholds are centralized in config/thresholds.json (single source of truth)
-_CFG = Path(__file__).resolve().parent.parent / "config" / "thresholds.json"
-if _CFG.is_file():
-    try:
-        _th = json.loads(_CFG.read_text(encoding="utf-8-sig")).get("thresholds", {})
-        for _k, _v in _th.items():
-            if _k in TH and isinstance(_v, (int, float)):
-                TH[_k] = float(_v)
-    except Exception:
-        pass
-
+TH = read(Path(__file__).resolve().parents[1]/"config/thresholds.json")["thresholds"]
 REQUIRED_AUDIT = [
     "scope", "self_assessed", "independent_method", "independent_review", "muted_review",
     "shot_count", "distinct_layout_count", "max_template_share", "max_same_layout_run",
@@ -65,7 +28,7 @@ REQUIRED_AUDIT = [
 
 
 def is_num(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def max_run(items):
@@ -87,11 +50,10 @@ def sha256_file(path):
 def check_evidence_file(project_root, rel, errs, label):
     if project_root is None:
         return
-    p = Path(rel)
-    if not p.is_absolute():
-        p = Path(project_root) / p
-    if not p.is_file():
-        errs.append("%s evidence file does not exist: %s" % (label, p))
+    try:
+        local(project_root,rel)
+    except (OSError,ValueError) as e:
+        errs.append("%s: %s"%(label,e))
 
 
 def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=None,
@@ -142,16 +104,12 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
         errs.append("audit.shot_count must be a positive integer."); sc = 1
     if scope == "sample" and sc > 5:
         errs.append("audit.scope='sample' must cover first 5 shots or fewer (shot_count=%d)" % sc)
-    # tightened thresholds
-    need_layouts = min(8, max(4, int(math.ceil(sc * 0.25))))
-    if not isinstance(audit.get("distinct_layout_count"), int) or isinstance(audit.get("distinct_layout_count"), bool):
-        errs.append("audit.distinct_layout_count must be an integer.")
-    elif audit["distinct_layout_count"] < need_layouts:
-        errs.append("audit.distinct_layout_count=%s < required %s (min(8,max(4,ceil(shot_count*0.25))))" % (audit["distinct_layout_count"], need_layouts))
-    if not is_num(audit.get("max_template_share")) or not (0 <= audit["max_template_share"] <= TH["max_template_share"] + 1e-9):
-        errs.append("audit.max_template_share must be <= %.2f" % TH["max_template_share"])
-    if not isinstance(audit.get("max_same_layout_run"), int) or audit.get("max_same_layout_run", 99) > 2:
-        errs.append("audit.max_same_layout_run must be integer <= 2")
+    # Same framing before/after a change is useful. Warn on repetition, never reward random changes.
+    count,share,run=(audit.get(k) for k in ("distinct_layout_count","max_template_share","max_same_layout_run"))
+    if not (type(count) is int and 1<=count<=sc and type(run) is int and 1<=run<=sc and is_num(share) and 0<share<=1):
+        errs.append("invalid layout metrics")
+    elif count<min(8,max(4,math.ceil(sc*.25))) or share>TH["max_template_share"] or run>2:
+        warnings.append("Repeated framing: review visible progression and intentional same-angle comparisons.")
     for key, mx, thname in [("pure_text_card_ratio_measured", TH["pure_text_card"], "pure_text_card"),
                             ("background_only_motion_ratio", TH["background_only"], "background_only"),
                             ("headline_card_ratio_measured", TH["headline_card"], "headline_card")]:
@@ -172,8 +130,8 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
     if audit.get("muted_story_pass") is not True:
         errs.append("audit.muted_story_pass must be true (watch muted: cause→effect is readable and retellable)")
     if not is_num(audit.get("video_feel_score")) or audit["video_feel_score"] < TH["video_feel"]:
-        errs.append("audit.video_feel_score must be >= %.0f (v2.0.0 tightened; got %r)" % (TH["video_feel"], audit.get("video_feel_score")))
-    if audit.get("verdict") != "pass":
+        errs.append("audit.video_feel_score must be >= %.0f (v2.4.0 tightened; got %r)" % (TH["video_feel"], audit.get("video_feel_score")))
+    if not is_num(audit.get("video_feel_score")) or audit["video_feel_score"]>100 or audit.get("verdict") != "pass":
         errs.append("audit.verdict must be 'pass' for gate 5; otherwise FAIL.")
     # hash integrity
     if storyboard is not None and storyboard_path is not None:
@@ -204,17 +162,20 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
     # optional unified score report
     if video_feel is not None:
         if not isinstance(video_feel, dict):
-            errs.append("video_feel_report must be a JSON object"); 
+            errs.append("video_feel_report must be a JSON object");
         else:
-            if video_feel.get("self_assessed") is True:
+            if video_feel.get("self_assessed") is not False or not is_num(video_feel.get("video_feel_score")):
                 errs.append("video_feel_report.self_assessed=true is allowed only as an internal draft; final report must be independent (self_assessed=false)")
             if is_num(video_feel.get("video_feel_score")) and is_num(audit.get("video_feel_score")):
                 if abs(video_feel["video_feel_score"] - audit["video_feel_score"]) > 1e-6:
                     errs.append("video_feel_report.video_feel_score %r != anti_ppt_audit.video_feel_score %r (single source of truth = audit)" % (video_feel["video_feel_score"], audit["video_feel_score"]))
-            if video_feel_path is not None and isinstance(audit.get("video_feel_report_hash"), str) and audit["video_feel_report_hash"]:
+            if video_feel_path is not None:
                 if audit["video_feel_report_hash"] != sha256_file(video_feel_path):
                     errs.append("audit.video_feel_report_hash does not match video_feel_report.json")
     if measured_path is not None:
+        m=read(measured_path)
+        if not isinstance(m,dict) or not m.get("shot_motion") or m.get("scope")!=scope or m.get("storyboard_sha256")!=audit.get("storyboard_hash") or m.get("video_sha256")!=audit.get("video_sha256") or len(m["shot_motion"])!=sc:
+            errs.append("measured metrics empty, incomplete or mismatched")
         if not isinstance(audit.get("measured_metrics_hash"), str) or audit.get("measured_metrics_hash", "") != sha256_file(measured_path):
             errs.append("audit.measured_metrics_hash must equal actual sha256(measured_metrics.json) when --measured is supplied")
     if trace is not None:
@@ -222,7 +183,10 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
             errs.append("render_trace.shots must be a non-empty array"); shots = []
         else:
             shots = [s for s in trace["shots"] if isinstance(s, dict)]
-        if trace.get("scope") and scope and trace.get("scope") != scope:
+        if not isinstance(trace,dict):
+            return errs+["invalid trace"], warnings
+        validate_trace(audit,trace,storyboard,errs)
+        if trace.get("scope") != scope:
             errs.append("render_trace.scope %r != audit.scope %r" % (trace.get("scope"), scope))
         if len(shots) != sc:
             errs.append("render_trace has %d shots but audit.shot_count=%d" % (len(shots), sc))
@@ -287,7 +251,7 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
                 errs.append("render_trace %s consumed_evidence must be an object mapping critical fields to real evidence" % sid); ce = {}
             for k in CRITICAL_FIELDS:
                 if not isinstance(ce.get(k), str) or len(ce.get(k, "").strip()) < 3:
-                    errs.append("render_trace %s consumed_evidence.%s required (how/where the renderer consumed it; v2.0.0)" % (sid, k))
+                    errs.append("render_trace %s consumed_evidence.%s required (how/where the renderer consumed it; v2.4.0)" % (sid, k))
             for k in ("subject_motion_layers", "background_motion_layers", "depth_layers_real"):
                 if not is_num(s.get(k)) or s.get(k) < 0:
                     errs.append("render_trace %s.%s must be a number >= 0" % (sid, k))
@@ -332,6 +296,8 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
             else:
                 sb_ids = [s.get("shot_id") for s in sb_shots if isinstance(s, dict)]
                 tr_ids = [s.get("shot_id") for s in shots]
+                if scope == "sample":
+                    sb_ids = sb_ids[:5]
                 if sb_ids != tr_ids:
                     errs.append("render_trace shot_id order differs from storyboard.shots")
                 else:
@@ -380,7 +346,11 @@ def main():
     except Exception as exc:
         print("ERROR: cannot read JSON: %s" % exc, file=sys.stderr)
         return 2
-    errs, warnings = validate(audit, trace, sb, dram, vf, args.project_root, args.trace, args.storyboard, args.video_feel, str(measured) if args.measured else None)
+    try:
+        errs, warnings = validate(audit, trace, sb, dram, vf, args.project_root, args.trace, args.storyboard, args.video_feel, str(measured) if args.measured else None)
+    except (TypeError, ValueError, AttributeError, KeyError, OSError, IndexError) as e:
+        print("Invalid audit: %s"%e,file=sys.stderr)
+        return 1
     for w in warnings:
         print("WARN: " + w)
     if errs:
@@ -388,7 +358,7 @@ def main():
             print("ERROR: " + e, file=sys.stderr)
         print("FAILED: %d error(s)" % len(errs), file=sys.stderr)
         return 1
-    print("OK: anti-PPT audit pass (v2.0.0): scope=%s shots=%s distinct_layouts=%s max_template_share=%s pure_text=%s bg_only_motion=%s hero_motion=%s boundary_match=%s score=%s self_assessed=%s" % (
+    print("OK: anti-PPT audit pass (v2.4.0): scope=%s shots=%s distinct_layouts=%s max_template_share=%s pure_text=%s bg_only_motion=%s hero_motion=%s boundary_match=%s score=%s self_assessed=%s" % (
         audit.get("scope"), audit.get("shot_count"), audit.get("distinct_layout_count"), audit.get("max_template_share"),
         audit.get("pure_text_card_ratio_measured"), audit.get("background_only_motion_ratio"),
         audit.get("hero_motion_shot_ratio"), audit.get("boundary_visual_match_ratio"),

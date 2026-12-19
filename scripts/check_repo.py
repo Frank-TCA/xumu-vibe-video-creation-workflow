@@ -6,6 +6,7 @@ the docs, and JSON syntax for schemas/templates. It does not replace
 check_beatgrid.py / check_storyboard.py / check_selection.py or real rendering QA.
 """
 import json
+import argparse
 import sys
 from collections import Counter
 from pathlib import Path
@@ -43,6 +44,9 @@ REQUIRED = [
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full",action="store_true",help="also run the isolated media and project tests")
+    options=parser.parse_args()
     errors = []
     for rel in REQUIRED:
         if not (ROOT / rel).exists():
@@ -69,49 +73,34 @@ def main():
         if risk != 91:
             errors.append("projects.json: expected 91 license-risk repos, got %d" % risk)
 
-    # 2. key topics in docs
-    checks = {
-        "references/workflow.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
-                                    "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
-                                    "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
-                                    "音效", "shot_link", "continuity_matrix.json", "shot_function", "state_change",
-                                    "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md",
-                                    "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
-                                    "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
-                                    "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
-                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10",
-                                    "gates.json", "animatic_manifest.json", "check_story_lineage.py", "measured_metrics.json", "reference_translations", "budget_preflight.json", "lessons.json", "v2.3.0"],
-        "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
-                     "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
-                     "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
-                     "音效", "shot_link", "continuity_matrix.json", "shot_function", "state_change",
-                     "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md",
-                                    "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
-                                    "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
-                                    "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
-                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10",
-                                    "gates.json", "animatic_manifest.json", "check_story_lineage.py", "measured_metrics.json", "reference_translations", "budget_preflight.json", "lessons.json", "v2.3.0"],
-        "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
-                      "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
-                      "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
-                      "样片落盘回执", "review_receipt.md", "scene_cuts.json", "Canvas 2D", "WebGL", "WebGPU",
-                      "render_trace.json", "anti_ppt_audit.json", "check_anti_ppt.py", "Canvas 2.5D", "canvas25d",
-                      "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
-                      "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                      "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py", "story_actions.json",
-                      "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10",
-                      "gates.json", "animatic_manifest.json", "check_story_lineage.py", "measured_metrics.json", "reference_translations", "budget_preflight.json", "lessons.json", "v2.3.0", "MIT License"],
+    # 2. Executable release contents, cross-file versions and canonical entry points.
+    from workflow_runtime import VERSION
+    required = {
+        "scripts": "xumu workflow_runtime audit_evidence check_direction extract_evidence media_probe prepare_review probe_toolchain render_bundle scan_references",
+        "tests": "test_direction test_media test_pipeline test_references",
+        "references": "director-guide reference-guide media-validation runbook craft-handbook",
+        "templates": "approved_copy delivery direction direction_B full_manifest hook_variants independent_review muted_review ocr_readability sample_independent_review sample_manifest sample_muted_review sample_scene_cuts schemes storyboard_B trials video_feel_report",
+        "schemas": "direction",
     }
-    for rel, words in checks.items():
-        p = ROOT / rel
-        if not p.exists():
-            continue
-        text = p.read_text(encoding="utf-8-sig")
-        for w in words:
-            if w not in text:
-                errors.append("%s: missing key topic %r" % (rel, w))
+    for sub,stems in required.items():
+        ext={"templates":".example.json","schemas":".schema.json","references":".md"}.get(sub,".py")
+        for stem in stems.split():
+            p=ROOT/sub/(stem+ext)
+            if not p.is_file() or p.stat().st_size == 0:
+                errors.append("missing release component: "+str(p))
+    for rel in ("SKILL.md","README.md","references/workflow.md","references/runbook.md","CITATION.cff","CHANGELOG.md"):
+        if not (ROOT/rel).is_file():continue
+        doc=(ROOT/rel).read_text("utf-8-sig")
+        if VERSION not in doc[:500]:
+            errors.append("stale version in "+rel)
+    for rel in ("SKILL.md","references/workflow.md"):
+        if not (ROOT/rel).is_file():continue
+        doc=(ROOT/rel).read_text("utf-8-sig")
+        for needle in ("导演中心制","全量","340","9 项","关口 3","关口 4","关口 5","不要音效" if rel!="SKILL.md" else "check_project_bundle.py"):
+            if needle not in doc:
+                errors.append("missing "+needle+" in "+rel)
+    if json.loads((ROOT/"config/thresholds.json").read_text("utf-8-sig"))["schema_version"] != VERSION:
+        errors.append("thresholds version mismatch")
 
     # 3. JSON syntax for all templates/schemas
     for sub in ("schemas", "templates"):
@@ -132,11 +121,16 @@ def main():
     else:
         errors.append("missing templates/storyboard.example.md")
 
-    # 3c. Validator smoke tests on bundled examples (v2.0.0)
+    # 3c. Validator smoke tests on bundled examples
     try:
         import subprocess
         T = str(ROOT / "templates")
         tests = [
+            ("beatgrid", ["scripts/check_beatgrid.py",T+"/beatgrid.example.json"]),
+            ("director", ["scripts/check_director_plan.py",T+"/director_plan.example.json","--beatgrid",T+"/beatgrid.example.json"]),
+            ("board", ["scripts/check_storyboard.py",T+"/storyboard.example.json","--beatgrid",T+"/beatgrid.example.json"]),
+            ("toolchain", ["scripts/check_toolchain_plan.py",T+"/toolchain_plan.example.json","--storyboard",T+"/storyboard.example.json"]),
+            ("lineage", ["scripts/check_story_lineage.py",T+"/story_actions.example.json","--dramatization",T+"/dramatization_plan.example.json","--storyboard",T+"/storyboard.example.json"]),
             ("check_storyboard_md", ["scripts/check_storyboard_md.py", T + "/storyboard.example.md"]),
             ("check_story_actions", ["scripts/check_story_actions.py", T + "/story_actions.example.json"]),
             ("check_reference_scan(stage0)", ["scripts/check_reference_scan.py", T + "/reference_scan_stage0.example.json"]),
@@ -148,22 +142,25 @@ def main():
             ("check_animatic_manifest", ["scripts/check_animatic_manifest.py", T + "/animatic_manifest.example.json"]),
         ]
         for label, args in tests:
-            r = subprocess.run([sys.executable, str(ROOT / args[0])] + args[1:], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / args[0])] + args[1:], capture_output=True, encoding="utf8", errors="replace")
             if r.returncode != 0:
                 errors.append("validator smoke test %s failed: %s" % (label, (r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "rc=%d" % r.returncode))
     except Exception as exc:
         errors.append("cannot run validator smoke tests: %s" % exc)
 
-    # 3d. v2.3.0 stale-threshold documentation lint (single source = config/thresholds.json + v2.3.0)
-    stale_literals = ["max_template_share≤35%", "max_template_share ≤ 35%", "pure_text_card_ratio_measured≤25%", "hero_motion_shot_ratio≥40%", "boundary_visual_match_ratio≥70%", "video_feel_score≥80"]
-    for rel in ("README.md", "SKILL.md", "references/workflow.md"):
-        pth = ROOT / rel
-        if pth.exists():
-            tx = pth.read_text(encoding="utf-8-sig")
-            for lit in stale_literals:
-                if lit in tx:
-                    errors.append("%s: stale pre-v2 threshold literal remains: %s" % (rel, lit))
-
+    # 3d. Check active docs only. Historical release notes retain original figures.
+    import re
+    for rel in ("README.md","SKILL.md","references/workflow.md","references/runbook.md"):
+        if not (ROOT/rel).is_file():continue
+        doc=(ROOT/rel).read_text("utf-8-sig")
+        if re.search(r"(?:确认|重走|需求)\s*[* ]*8\s*项|video_feel_score\s*(?:≥|>=)\s*80|v2[.]3[.]0",doc):
+            errors.append("stale production rules in "+rel)
+    if options.full:
+        cmd=[sys.executable,"-B","-X","utf8","-m","unittest","discover","-v","-s",str(ROOT/"tests"),"-p","test_*.py"]
+        r=subprocess.run(cmd,capture_output=True,encoding="utf8",errors="replace")
+        print(r.stdout+r.stderr)
+        if r.returncode or not re.search(r"Ran [1-9]\d* tests",r.stderr):
+            errors.append("full test suite failed or empty")
     # 4. README sanity
     readme = ROOT / "README.md"
     if readme.exists():
@@ -176,7 +173,7 @@ def main():
             print("ERROR: " + e, file=sys.stderr)
         print("FAILED: %d error(s)" % len(errors), file=sys.stderr)
         return 1
-    print("OK: repository structure, 340-repo archive (16 categories, 91 license-risk), key docs & JSON templates validated.")
+    print("OK: %s smoke tests, "%len(tests)+"repository structure, 340-repo archive (16 categories, 91 license-risk), key docs & JSON templates validated.")
     return 0
 
 

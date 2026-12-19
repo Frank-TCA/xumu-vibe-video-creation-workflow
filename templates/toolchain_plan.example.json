@@ -1,97 +1,122 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "2.4.0",
   "project": "example",
   "master_engine": "hyperframes",
-  "master_engine_why": "全片以 2D/2.5D 动字、数据图表、转场为主；HyperFrames 的 HTML/SVG/GSAP 时间线可逐帧确定性渲染、方便逐镜缓存重渲，作为唯一主时间线；3D 高峰镜头以 Three.js canvas 嵌入同一 HTML 时间线。",
-  "master_license_status": "Apache-2.0；本机已安装并运行通过（见 local_probe）",
+  "master_engine_why": "以 HyperFrames 主时间线同步控制二维画布和跨镜字幕。",
+  "master_license_status": "示例，按安装版本核查许可",
   "local_probe": {
-    "checked_at": "2026-12-18",
-    "hyperframes": { "available": true, "version": "本机已安装", "path": "<由实际本机探测填写>" },
-    "remotion": { "available": false, "version": null, "reason": "非 React 工程、无团队 React 复用；不选、无需安装" },
-    "threejs": { "available": true, "version": "本机/项目依赖", "reason": "S03/S04 WebGL 镜头" },
-    "blender": { "available": false, "version": null, "reason": "本机未探测到，且非必须；若要用需先取得安装同意，当前不选" },
-    "ffmpeg": { "available": true, "version": "本机已安装" }
+    "hyperframes": {
+      "available": true,
+      "version": "示例，使用项目前实测"
+    }
   },
   "shot_routes": [
     {
       "shot_id": "S01",
-      "engine": "hyperframes",
-      "integration_mode": "native",
-      "purpose": "钩子/2D字形与母题入场、字幕与转场",
-      "asset_ids": ["lookkit/crystal-split"],
-      "render_cost_estimate": "低（实时 HTML→逐帧）",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "近岸空槽和空中缺角环同时可见",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S01"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
       "local_ready": true,
-      "license_status": "Apache-2.0",
-      "fallback_engine": "hyperframes"
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
     },
     {
       "shot_id": "S02",
-      "engine": "hyperframes",
-      "integration_mode": "native",
-      "purpose": "数据图表/数字滚动/说明字幕",
-      "asset_ids": ["lookkit/data-grow"],
-      "render_cost_estimate": "低",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "风扇转叶和空槽同时入画",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S02"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
       "local_ready": true,
-      "license_status": "Apache-2.0",
-      "fallback_engine": "hyperframes"
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
     },
     {
       "shot_id": "S03",
-      "engine": "threejs",
-      "integration_mode": "embedded_three",
-      "purpose": "强立体空间层与相机推近/分层视差，作为机制拆解的 hero 视觉",
-      "asset_ids": ["lookkit/crystal-3d", "project/three/scene_s03.js"],
-      "render_cost_estimate": "中（WebGL 截图/帧序列；<10s 渲染）",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "白环前端碰到边缘后回弹",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S03"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
       "local_ready": true,
-      "license_status": "MIT",
-      "fallback_engine": "hyperframes"
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
     },
     {
       "shot_id": "S04",
-      "engine": "threejs",
-      "integration_mode": "embedded_three",
-      "purpose": "数字爆出+光点聚合的强立体英雄镜头；shader 体积光/景深，服务于顿悟记忆句",
-      "asset_ids": ["lookkit/crystal-3d", "project/three/scene_s04.js"],
-      "render_cost_estimate": "中高（WebGL 后处理；仅该镜）",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "第二枚环顶在第一枚之后",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S04"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
       "local_ready": true,
-      "license_status": "MIT",
-      "fallback_engine": "hyperframes"
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
     },
     {
       "shot_id": "S05",
-      "engine": "hyperframes",
-      "integration_mode": "native",
-      "purpose": "回扣/行动：印记定格、金句字幕与 CTA，稳定可读",
-      "asset_ids": ["lookkit/end-lockup"],
-      "render_cost_estimate": "低",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "缝合前后环境灯不变，白环从接缝穿过",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S05"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
       "local_ready": true,
-      "license_status": "Apache-2.0",
-      "fallback_engine": "hyperframes"
-    }
-  ],
-  "external_tools": [
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
+    },
     {
-      "name": "blender",
-      "version": null,
-      "purpose": "可选离线 hero 预渲（本片不需要；非必须）",
-      "license": "GPL（输出用法自查）",
-      "local_ready": false,
-      "user_approved": false,
-      "note": "未安装、未同意；不得暗中安装或使用。若 Three.js proof 不达标且拟用 Blender，先向用户申请安装/时间成本。"
+      "shot_id": "S06",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "接收槽先闭合，回执再反向飞出",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S06"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
+      "local_ready": true,
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
+    },
+    {
+      "shot_id": "S07",
+      "engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "purpose": "回到开场的机位，电源灯始终亮着，只有缺口和队列改变",
+      "asset_ids": [
+        "lookkit/ring",
+        "lookkit/S07"
+      ],
+      "render_cost_estimate": "基于二维分层，实测后填耗时",
+      "local_ready": true,
+      "license_status": "自建图形",
+      "fallback_engine": "canvas2d"
     }
   ],
+  "external_tools": [],
   "proof_refs": [
-    "04_assets/selection/proof/S01_hyperframes.mp4",
-    "04_assets/selection/proof/S03_threejs.mp4",
-    "04_assets/selection/proof/S04_threejs.mp4"
+    "04_assets/selection/proof/S05_contact.mp4"
   ],
   "decision_basis": [
-    "叙事目的：S03/S04 是机制拆解与顿悟峰值的 hero 镜头，必须用真实透视/相机运动/光影增强立体与电影感；2D 图表无法达到同等空间冲击",
-    "立体电影感：Three.js 实时 3D/2.5D 足以在每 30s 的 hero 镜头上提供强纵深与视差；Blender 离线光线追踪成本超出收益，当前不用",
-    "工具成本/可用性：本机 HyperFrames + Three.js 已就绪，无需安装/付费；Remotion 无 React 复用收益且公司授权有成本风险；Blender 未安装",
-    "记忆符号：crystal 由 HyperFrames 2D 字形→Three.js 3D 聚合→HyperFrames 印记，覆盖开头/中段/结尾",
-    "缓存与重渲：S03/S04 单独 WebGL 子渲、S01/S02/S05 主时间线逐帧可重渲；改动只失效受影响镜头"
+    "先验证手指和缝隙的可读性，再决定是否增加真实几何与材质。"
   ],
-  "fallback_plan": "若 Three.js 在该机器上帧率/画质不达标或某个 hero 镜头 proof 失败：该镜头降级为 HyperFrames 2.5D SVG/GSAP 分层视差+前景遮挡+景深/体积光模拟，保持 depth_layers≥3 与重拍对齐；不建议直接引入未获同意的 Blender 安装/付费工具。所有 fallback 写入 changed_nodes.json 与 production_report.md。",
+  "fallback_plan": "俯视剖面强调接触。任何改变动作的降级均须重回关口3。",
   "notes": "示例记录。真实项目须按本机探测结果替换 local_probe / proof_refs；不得声称未安装或未授权的工具可用。简单 2D/图表不强行上 3D；重 3D/仿真不硬用 2D 糊弄。"
 }

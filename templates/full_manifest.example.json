@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.4.0",
+  "round": "round-01",
+  "scope": "full",
+  "outputs": [
+    {
+      "id": "master",
+      "storyboard": "02_story/storyboard.json",
+      "trace": "07_qa/round-01/master/render_trace.json",
+      "audit": "07_qa/round-01/master/anti_ppt_audit.json",
+      "measured": "07_qa/round-01/master/measured_metrics.json",
+      "video": "08_export/master_16x9.mp4",
+      "check": "07_qa/review_receipt.md",
+      "video_feel": "07_qa/round-01/master/video_feel_report.json",
+      "readability": "07_qa/round-01/master/ocr_readability.json"
+    }
+  ],
+  "chosen_hook": "A"
+}

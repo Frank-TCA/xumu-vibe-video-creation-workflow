@@ -1,213 +1,26 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.4.0",
   "project": "example",
-  "storyboard": "02_story/storyboard.json",
-  "storyboard_hash": "691648a3526ca4521dbac7c8639833e64ad7ff2573b5c29f0e0af484a60c9462",
-  "generated_by": "06_video build script (example)",
+  "scope": "full",
+  "variant": "master",
+  "round": "round-01",
+  "storyboard_hash": "e582a8b5222bebd3bc542021a9c22ec46e797fe7463d29924266e54c658cab5c",
+  "video_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "author_id": "example-author",
+  "instrumentation": {
+    "mode": "runtime frame event log",
+    "evidence_files": [
+      "06_video/events.log"
+    ]
+  },
   "shots": [
     {
       "shot_id": "S01",
-      "template_id": "tpl_crystal_crack",
-      "layout_id": "layout_center_crystal",
-      "engine_route": "canvas2d",
+      "template_id": "setup0",
+      "layout_id": "两岸对称，近岸左下",
+      "engine_route": "canvas25d",
       "renderer_files": [
-        "06_video/compositions/S01.html"
-      ],
-      "consumed_fields": {
-        "shot_function": true,
-        "state_change": true,
-        "shot_link": true,
-        "motion_plan": true,
-        "subject_action": true,
-        "depth_layers": true,
-        "dramatization_ref": true,
-        "light_time": true,
-        "detail_notes": true
-      },
-      "subject_motion_layers": 2,
-      "background_motion_layers": 1,
-      "depth_layers_real": 4,
-      "text_area_ratio": 0.16,
-      "boundary_link": {
-        "to_shot": "S02",
-        "primary": "shape_match",
-        "frames": [
-          "07_qa/frames/S01_2.000.png",
-          "07_qa/frames/S02_0.000.png"
-        ],
-        "evidence": "裂开的三块碎片形状/位置在 S02 三根柱中延续"
-      },
-      "proof_refs": [
-        "proof/S01_2s.mp4"
-      ],
-      "dramatization_ref": "B01",
-      "visible_story_event": "完整晶体在中心裂开，三块碎片旋转弹出并外溢粒子",
-      "scope": "full",
-      "consumed_evidence": {
-        "shot_function": "06_video/render_S01.js reads storyboard.shot_function and applies it to shot S01 (runtime log line 1)",
-        "state_change": "06_video/render_S01.js reads storyboard.state_change and applies it to shot S01 (runtime log line 1)",
-        "shot_link": "06_video/render_S01.js reads storyboard.shot_link and applies it to shot S01 (runtime log line 1)",
-        "motion_plan": "06_video/render_S01.js reads storyboard.motion_plan and applies it to shot S01 (runtime log line 1)",
-        "subject_action": "06_video/render_S01.js reads storyboard.subject_action and applies it to shot S01 (runtime log line 1)",
-        "dramatization_ref": "06_video/render_S01.js reads storyboard.dramatization_ref and applies it to shot S01 (runtime log line 1)",
-        "light_time": "06_video/render_S01.js reads storyboard.light_time and applies it to shot S01 (runtime log line 1)",
-        "detail_notes": "06_video/render_S01.js reads storyboard.detail_notes and applies it to shot S01 (runtime log line 1)"
-      }
-    },
-    {
-      "shot_id": "S02",
-      "template_id": "tpl_data_columns",
-      "layout_id": "layout_left_third_columns",
-      "engine_route": "canvas2d",
-      "renderer_files": [
-        "06_video/compositions/S02.html"
-      ],
-      "consumed_fields": {
-        "shot_function": true,
-        "state_change": true,
-        "shot_link": true,
-        "motion_plan": true,
-        "subject_action": true,
-        "depth_layers": true,
-        "dramatization_ref": true,
-        "light_time": true,
-        "detail_notes": true
-      },
-      "subject_motion_layers": 2,
-      "background_motion_layers": 1,
-      "depth_layers_real": 3,
-      "text_area_ratio": 0.14,
-      "boundary_link": {
-        "to_shot": "S03",
-        "primary": "motion_match",
-        "frames": [
-          "07_qa/frames/S02_2.000.png",
-          "07_qa/frames/S03_0.000.png"
-        ],
-        "evidence": "柱体向上生长，切入 S03 的三层结构并沿同方向展开"
-      },
-      "proof_refs": [
-        "proof/S02_2s.mp4"
-      ],
-      "dramatization_ref": "B02",
-      "visible_story_event": "三块碎片吸附成三根数据柱并向上生长，数字随柱高滚动",
-      "scope": "full",
-      "consumed_evidence": {
-        "shot_function": "06_video/render_S02.js reads storyboard.shot_function and applies it to shot S02 (runtime log line 2)",
-        "state_change": "06_video/render_S02.js reads storyboard.state_change and applies it to shot S02 (runtime log line 2)",
-        "shot_link": "06_video/render_S02.js reads storyboard.shot_link and applies it to shot S02 (runtime log line 2)",
-        "motion_plan": "06_video/render_S02.js reads storyboard.motion_plan and applies it to shot S02 (runtime log line 2)",
-        "subject_action": "06_video/render_S02.js reads storyboard.subject_action and applies it to shot S02 (runtime log line 2)",
-        "dramatization_ref": "06_video/render_S02.js reads storyboard.dramatization_ref and applies it to shot S02 (runtime log line 2)",
-        "light_time": "06_video/render_S02.js reads storyboard.light_time and applies it to shot S02 (runtime log line 2)",
-        "detail_notes": "06_video/render_S02.js reads storyboard.detail_notes and applies it to shot S02 (runtime log line 2)"
-      }
-    },
-    {
-      "shot_id": "S03",
-      "template_id": "tpl_three_layers",
-      "layout_id": "layout_diagonal_layers",
-      "engine_route": "webgl",
-      "renderer_files": [
-        "06_video/compositions/S03.html"
-      ],
-      "consumed_fields": {
-        "shot_function": true,
-        "state_change": true,
-        "shot_link": true,
-        "motion_plan": true,
-        "subject_action": true,
-        "depth_layers": true,
-        "dramatization_ref": true,
-        "light_time": true,
-        "detail_notes": true
-      },
-      "subject_motion_layers": 2,
-      "background_motion_layers": 1,
-      "depth_layers_real": 4,
-      "text_area_ratio": 0.12,
-      "boundary_link": {
-        "to_shot": "S04",
-        "primary": "action_match",
-        "frames": [
-          "07_qa/frames/S03_2.000.png",
-          "07_qa/frames/S04_0.000.png"
-        ],
-        "evidence": "拆解动作收束到中心光点，S04 从同一光点开始聚合"
-      },
-      "proof_refs": [
-        "proof/S03_2s.mp4"
-      ],
-      "dramatization_ref": "B03",
-      "visible_story_event": "三根数据柱拆解成三层结构，逐层点亮露出内部机制",
-      "scope": "full",
-      "consumed_evidence": {
-        "shot_function": "06_video/render_S03.js reads storyboard.shot_function and applies it to shot S03 (runtime log line 3)",
-        "state_change": "06_video/render_S03.js reads storyboard.state_change and applies it to shot S03 (runtime log line 3)",
-        "shot_link": "06_video/render_S03.js reads storyboard.shot_link and applies it to shot S03 (runtime log line 3)",
-        "motion_plan": "06_video/render_S03.js reads storyboard.motion_plan and applies it to shot S03 (runtime log line 3)",
-        "subject_action": "06_video/render_S03.js reads storyboard.subject_action and applies it to shot S03 (runtime log line 3)",
-        "dramatization_ref": "06_video/render_S03.js reads storyboard.dramatization_ref and applies it to shot S03 (runtime log line 3)",
-        "light_time": "06_video/render_S03.js reads storyboard.light_time and applies it to shot S03 (runtime log line 3)",
-        "detail_notes": "06_video/render_S03.js reads storyboard.detail_notes and applies it to shot S03 (runtime log line 3)"
-      }
-    },
-    {
-      "shot_id": "S04",
-      "template_id": "tpl_converge_core",
-      "layout_id": "layout_center_core_pulse",
-      "engine_route": "webgl",
-      "renderer_files": [
-        "06_video/compositions/S04.html"
-      ],
-      "consumed_fields": {
-        "shot_function": true,
-        "state_change": true,
-        "shot_link": true,
-        "motion_plan": true,
-        "subject_action": true,
-        "depth_layers": true,
-        "dramatization_ref": true,
-        "light_time": true,
-        "detail_notes": true
-      },
-      "subject_motion_layers": 3,
-      "background_motion_layers": 1,
-      "depth_layers_real": 5,
-      "text_area_ratio": 0.1,
-      "boundary_link": {
-        "to_shot": "S05",
-        "primary": "object_match",
-        "frames": [
-          "07_qa/frames/S04_2.000.png",
-          "07_qa/frames/S05_0.000.png"
-        ],
-        "evidence": "爆出的高亮光点变为 S05 的闭合签名印记"
-      },
-      "proof_refs": [
-        "proof/S04_2s.mp4"
-      ],
-      "dramatization_ref": "B04",
-      "visible_story_event": "三层结构向中心聚合，爆成高亮光点与关键数字",
-      "scope": "full",
-      "consumed_evidence": {
-        "shot_function": "06_video/render_S04.js reads storyboard.shot_function and applies it to shot S04 (runtime log line 4)",
-        "state_change": "06_video/render_S04.js reads storyboard.state_change and applies it to shot S04 (runtime log line 4)",
-        "shot_link": "06_video/render_S04.js reads storyboard.shot_link and applies it to shot S04 (runtime log line 4)",
-        "motion_plan": "06_video/render_S04.js reads storyboard.motion_plan and applies it to shot S04 (runtime log line 4)",
-        "subject_action": "06_video/render_S04.js reads storyboard.subject_action and applies it to shot S04 (runtime log line 4)",
-        "dramatization_ref": "06_video/render_S04.js reads storyboard.dramatization_ref and applies it to shot S04 (runtime log line 4)",
-        "light_time": "06_video/render_S04.js reads storyboard.light_time and applies it to shot S04 (runtime log line 4)",
-        "detail_notes": "06_video/render_S04.js reads storyboard.detail_notes and applies it to shot S04 (runtime log line 4)"
-      }
-    },
-    {
-      "shot_id": "S05",
-      "template_id": "tpl_signature_seal",
-      "layout_id": "layout_center_seal",
-      "engine_route": "canvas2d",
-      "renderer_files": [
-        "06_video/compositions/S05.html"
+        "06_video/scene.js"
       ],
       "consumed_fields": {
         "shot_function": true,
@@ -223,46 +36,436 @@
       "subject_motion_layers": 1,
       "background_motion_layers": 1,
       "depth_layers_real": 3,
-      "text_area_ratio": 0.18,
+      "text_area_ratio": 0.13,
+      "boundary_link": {
+        "to_shot": "S02",
+        "primary": "motion_match",
+        "matched": true,
+        "frames": [
+          "frames/out.png",
+          "frames/in.png"
+        ],
+        "evidence": "白环在槽内→白环离槽"
+      },
+      "proof_refs": [
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
+      ],
+      "dramatization_ref": "B01",
+      "visible_story_event": "值班员按下发送键，缺角白环向右飞出",
+      "scope": "full",
+      "consumed_evidence": {
+        "shot_function": "06_video/scene.js S01 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S01 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S01 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S01 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S01 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S01 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S01 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S01 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 1.0,
+      "observed_change_frames": [
+        0,
+        0
+      ]
+    },
+    {
+      "shot_id": "S02",
+      "template_id": "setup1",
+      "layout_id": "机柜分列左右",
+      "engine_route": "canvas25d",
+      "renderer_files": [
+        "06_video/scene.js"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.13,
+      "boundary_link": {
+        "to_shot": "S03",
+        "primary": "object_match",
+        "matched": true,
+        "frames": [
+          "frames/out.png",
+          "frames/in.png"
+        ],
+        "evidence": "白环离槽→白环接近中继口"
+      },
+      "proof_refs": [
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
+      ],
+      "dramatization_ref": "B02",
+      "visible_story_event": "风扇持续转动，白环沿线向右移动",
+      "scope": "full",
+      "consumed_evidence": {
+        "shot_function": "06_video/scene.js S02 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S02 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S02 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S02 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S02 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S02 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S02 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S02 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 3.0,
+      "observed_change_frames": [
+        60
+      ]
+    },
+    {
+      "shot_id": "S03",
+      "template_id": "setup2",
+      "layout_id": "接头占右三分",
+      "engine_route": "canvas25d",
+      "renderer_files": [
+        "06_video/scene.js"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.13,
+      "boundary_link": {
+        "to_shot": "S04",
+        "primary": "shape_match",
+        "matched": true,
+        "frames": [
+          "frames/out.png",
+          "frames/in.png"
+        ],
+        "evidence": "白环接近中继口→白环受阻"
+      },
+      "proof_refs": [
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
+      ],
+      "dramatization_ref": "B03",
+      "visible_story_event": "白环撞到接头边缘，沿原路退开半步",
+      "scope": "full",
+      "consumed_evidence": {
+        "shot_function": "06_video/scene.js S03 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S03 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S03 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S03 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S03 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S03 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S03 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S03 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 5.0,
+      "observed_change_frames": [
+        120,
+        120
+      ]
+    },
+    {
+      "shot_id": "S04",
+      "template_id": "setup3",
+      "layout_id": "斜向队列压入中心",
+      "engine_route": "canvas25d",
+      "renderer_files": [
+        "06_video/scene.js"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.13,
+      "boundary_link": {
+        "to_shot": "S05",
+        "primary": "action_match",
+        "matched": true,
+        "frames": [
+          "frames/out.png",
+          "frames/in.png"
+        ],
+        "evidence": "白环受阻→待发环挤在出口"
+      },
+      "proof_refs": [
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
+      ],
+      "dramatization_ref": "B04",
+      "visible_story_event": "下一枚待发环挤在出口，值班员把手移向接头",
+      "scope": "full",
+      "consumed_evidence": {
+        "shot_function": "06_video/scene.js S04 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S04 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S04 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S04 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S04 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S04 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S04 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S04 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 7.0,
+      "observed_change_frames": [
+        180
+      ]
+    },
+    {
+      "shot_id": "S05",
+      "template_id": "setup4",
+      "layout_id": "缺口靠中心偏右",
+      "engine_route": "canvas25d",
+      "renderer_files": [
+        "06_video/scene.js"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.13,
+      "boundary_link": {
+        "to_shot": "S06",
+        "primary": "motion_match",
+        "matched": true,
+        "frames": [
+          "frames/out.png",
+          "frames/in.png"
+        ],
+        "evidence": "待发环挤在出口→白环越过已接合的接口"
+      },
+      "proof_refs": [
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
+      ],
+      "dramatization_ref": "B05",
+      "visible_story_event": "手指沿导轨推接头，漏光消失，两端咬合",
+      "scope": "full",
+      "consumed_evidence": {
+        "shot_function": "06_video/scene.js S05 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S05 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S05 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S05 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S05 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S05 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S05 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S05 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 10.0,
+      "observed_change_frames": [
+        240,
+        240,
+        300
+      ]
+    },
+    {
+      "shot_id": "S06",
+      "template_id": "setup5",
+      "layout_id": "接收端在右三分",
+      "engine_route": "canvas25d",
+      "renderer_files": [
+        "06_video/scene.js"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.13,
+      "boundary_link": {
+        "to_shot": "S07",
+        "primary": "color_match",
+        "matched": true,
+        "frames": [
+          "frames/out.png",
+          "frames/in.png"
+        ],
+        "evidence": "白环越过已接合的接口→金色回执在路上"
+      },
+      "proof_refs": [
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
+      ],
+      "dramatization_ref": "B06",
+      "visible_story_event": "白环嵌进对岸空槽，缺角化作金色回执向左飞出",
+      "scope": "full",
+      "consumed_evidence": {
+        "shot_function": "06_video/scene.js S06 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S06 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S06 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S06 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S06 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S06 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S06 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S06 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 13.0,
+      "observed_change_frames": [
+        360,
+        360
+      ]
+    },
+    {
+      "shot_id": "S07",
+      "template_id": "setup0",
+      "layout_id": "两岸对称，近岸左下",
+      "engine_route": "canvas25d",
+      "renderer_files": [
+        "06_video/scene.js"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.13,
       "boundary_link": {
         "to_shot": null,
         "primary": "none",
+        "matched": true,
         "frames": [],
-        "evidence": "片尾收束"
+        "evidence": "金色回执在路上→发送槽闭合，队列继续移动"
       },
       "proof_refs": [
-        "proof/S05_2s.mp4"
+        "frames/start.png",
+        "frames/mid.png",
+        "frames/end.png"
       ],
-      "dramatization_ref": "B05",
-      "visible_story_event": "高亮光点闭合为签名印记，落下回扣金句与 CTA",
+      "dramatization_ref": "B07",
+      "visible_story_event": "金色回执填上发送槽的缺角，排队的环继续前行",
       "scope": "full",
       "consumed_evidence": {
-        "shot_function": "06_video/render_S05.js reads storyboard.shot_function and applies it to shot S05 (runtime log line 5)",
-        "state_change": "06_video/render_S05.js reads storyboard.state_change and applies it to shot S05 (runtime log line 5)",
-        "shot_link": "06_video/render_S05.js reads storyboard.shot_link and applies it to shot S05 (runtime log line 5)",
-        "motion_plan": "06_video/render_S05.js reads storyboard.motion_plan and applies it to shot S05 (runtime log line 5)",
-        "subject_action": "06_video/render_S05.js reads storyboard.subject_action and applies it to shot S05 (runtime log line 5)",
-        "dramatization_ref": "06_video/render_S05.js reads storyboard.dramatization_ref and applies it to shot S05 (runtime log line 5)",
-        "light_time": "06_video/render_S05.js reads storyboard.light_time and applies it to shot S05 (runtime log line 5)",
-        "detail_notes": "06_video/render_S05.js reads storyboard.detail_notes and applies it to shot S05 (runtime log line 5)"
-      }
+        "shot_function": "06_video/scene.js S07 / shot_function → 本镜渲染记录，实作时替换为对应代码或参数",
+        "state_change": "06_video/scene.js S07 / state_change → 本镜渲染记录，实作时替换为对应代码或参数",
+        "shot_link": "06_video/scene.js S07 / shot_link → 本镜渲染记录，实作时替换为对应代码或参数",
+        "motion_plan": "06_video/scene.js S07 / motion_plan → 本镜渲染记录，实作时替换为对应代码或参数",
+        "subject_action": "06_video/scene.js S07 / subject_action → 本镜渲染记录，实作时替换为对应代码或参数",
+        "dramatization_ref": "06_video/scene.js S07 / dramatization_ref → 本镜渲染记录，实作时替换为对应代码或参数",
+        "light_time": "06_video/scene.js S07 / light_time → 本镜渲染记录，实作时替换为对应代码或参数",
+        "detail_notes": "06_video/scene.js S07 / detail_notes → 本镜渲染记录，实作时替换为对应代码或参数"
+      },
+      "pure_text_card": false,
+      "headline_card": false,
+      "dramatized": true,
+      "visible_event_s": 16.0,
+      "observed_change_frames": [
+        420,
+        480
+      ]
     }
   ],
-  "scope": "full",
-  "instrumentation": {
-    "mode": "code_instrumented_runtime_log",
-    "evidence_files": [
-      "07_qa/renderer_instrumentation.log"
-    ],
-    "fields": [
-      "shot_function",
-      "state_change",
-      "shot_link",
-      "motion_plan",
-      "subject_action",
-      "dramatization_ref",
-      "light_time",
-      "detail_notes"
-    ]
-  }
+  "no_voice": true,
+  "sfx_events": [],
+  "visible_captions": [
+    {
+      "id": "R01",
+      "text": "两边都在运转。",
+      "start_s": 0,
+      "end_s": 4,
+      "lines": 1,
+      "occluded": false
+    },
+    {
+      "id": "R02",
+      "text": "为什么收不到回信？",
+      "start_s": 4,
+      "end_s": 8,
+      "lines": 1,
+      "occluded": false
+    },
+    {
+      "id": "R03",
+      "text": "接头还差最后一截。",
+      "start_s": 8,
+      "end_s": 12,
+      "lines": 1,
+      "occluded": false
+    },
+    {
+      "id": "R04",
+      "text": "连上，才等得到回信。",
+      "start_s": 12,
+      "end_s": 18,
+      "lines": 1,
+      "occluded": false
+    }
+  ],
+  "unapproved_text": []
 }

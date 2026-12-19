@@ -1,94 +1,136 @@
 #!/usr/bin/env python3
-"""Validate stage-3 animatic_manifest.json (v2.3.0): playable animatic before gate 3.
-
-The user must review actual moving animatic segments (4 compulsory: opening first 5 shots,
-first climax, mid 5–8s, ending) plus key stills before confirming gate 3 — not only text markdown.
-
-Usage:
-    python scripts/check_animatic_manifest.py templates/animatic_manifest.example.json
-    python scripts/check_animatic_manifest.py project/02_story/animatic/animatic_manifest.json --project-root project
-"""
+"""Validate the four mandatory moving previews and 6–10 distinct stills."""
 import argparse
 import json
 import sys
 from pathlib import Path
 
-REQUIRED_LABELS = ["开场", "高潮", "中段", "收尾"]
+from media_probe import intervals, number, probe_still, probe_video
+
+ROLES = {"opening": "开场", "climax": "高潮", "middle": "中段", "ending": "收尾"}
 
 
-def nonempty(v, n=1):
-    return isinstance(v, str) and len(v.strip()) >= n
+def _relative(root, value):
+    if not isinstance(value, str) or not value.strip() or Path(value).is_absolute():
+        raise ValueError(f"expected a project-relative file: {value!r}")
+    if root is None:
+        if ".." in Path(value).parts:
+            raise ValueError("file must be inside project")
+        return Path(value)
+    path = (root / value).resolve(strict=True)
+    if not path.is_relative_to(root) or not path.is_file():
+        raise ValueError(f"path must point to a file inside the project: {value}")
+    return path
 
 
 def validate(doc, project_root=None):
-    errs, warnings = [], []
+    errors = []
     if not isinstance(doc, dict):
-        return ["animatic_manifest must be a JSON object"], warnings
+        return ["animatic_manifest must be an object"], []
     segs = doc.get("segments")
+    stills = doc.get("key_stills")
     if not isinstance(segs, list) or len(segs) < 4:
-        errs.append("animatic_manifest.segments must contain at least 4 segments（开场前5镜/首高潮/中段5–8s/收尾）")
-        segs = segs if isinstance(segs, list) else []
-    if len(segs) >= 4:
-        labels = " ".join(str(s.get("label", "")) + " " + str(s.get("segment_id", "")) for s in segs if isinstance(s, dict))
-        for req in REQUIRED_LABELS:
-            if req not in labels:
-                warnings.append("animatic segments labels do not mention %r; ensure four required segments exist" % req)
-    seen = set()
-    for i, s in enumerate(segs):
-        tag = "segments[%d]" % i
-        if not isinstance(s, dict):
-            errs.append(tag + " must be an object"); continue
-        for k, n in [("segment_id", 1), ("label", 1), ("file", 3)]:
-            if not nonempty(s.get(k), n):
-                errs.append("%s.%s required" % (tag, k))
-        sid = s.get("segment_id")
-        if sid in seen:
-            errs.append("duplicate segment_id %r" % sid)
-        seen.add(sid)
-        for k in ("start_s", "end_s"):
-            if not isinstance(s.get(k), (int, float)) or isinstance(s.get(k), bool):
-                errs.append("%s.%s must be a number" % (tag, k))
-        if isinstance(s.get("start_s"), (int, float)) and isinstance(s.get("end_s"), (int, float)) and s["end_s"] <= s["start_s"]:
-            errs.append("%s: end_s must be > start_s" % tag)
-        shots = s.get("shots")
-        if not isinstance(shots, list) or not shots:
-            errs.append("%s.shots must list the covered shot ids" % tag)
-        if project_root is not None and nonempty(s.get("file")):
-            p = Path(s["file"])
-            if not p.is_absolute():
-                p = Path(project_root) / p
-            if not p.is_file() or p.stat().st_size < 1000:
-                errs.append("%s.file missing or too small: %s" % (tag, p))
-    if project_root is not None:
-        if not nonempty(doc.get("key_stills_dir"), 2) and not isinstance(doc.get("key_stills"), list):
-            warnings.append("no key_stills/key_stills_dir declared; gate 3 receipt should also show 6–10 key storyboard stills")
-        elif isinstance(doc.get("key_stills"), list):
-            for f in doc["key_stills"]:
-                p = Path(str(f))
-                if not p.is_absolute():
-                    p = Path(project_root) / p
-                if not p.is_file():
-                    errs.append("key still missing: %s" % p)
-    return errs, warnings
+        return ["segments must cover opening, climax, middle and ending"], []
+    if not isinstance(stills, list) or not 6 <= len(stills) <= 10:
+        errors.append("key_stills must contain 6–10 distinct image paths")
+        stills = []
+    root = Path(project_root).resolve() if project_root is not None else None
+    rows = []
+    if root:
+        try:
+            board = (root / "02_story/storyboard.json").read_text("utf-8-sig")
+            rows = intervals(json.loads(board))
+        except Exception as exc:
+            errors.append(f"invalid animatic storyboard: {exc}")
+    ids, roles, spans, paths, visuals = set(), set(), set(), set(), set()
+    for i, seg in enumerate(segs):
+        try:
+            sid = seg["segment_id"]
+            label = seg["label"]
+            if not all(isinstance(v, str) and v.strip() for v in (sid, label)):
+                raise ValueError("segment_id and label required")
+            if sid in ids:
+                raise ValueError(f"duplicate segment_id {sid}")
+            ids.add(sid)
+            inferred = [key for key, word in ROLES.items() if word in label]
+            role = seg.get("role") or (inferred[0] if len(inferred) == 1 else "extra")
+            if role not in (*ROLES, "extra"):
+                raise ValueError(f"unknown role {role}")
+            roles.add(role)
+            start, end = (number(seg[k], k) for k in ("start_s", "end_s"))
+            if start < 0 or end <= start:
+                raise ValueError("expected 0 <= start_s < end_s")
+            span = (round(start, 3), round(end, 3))
+            if span in spans:
+                raise ValueError("duplicate preview interval")
+            spans.add(span)
+            if role == "middle" and not 4.999 <= end-start <= 8.001:
+                raise ValueError("middle segment must cover 5–8 seconds")
+            shots = seg["shots"]
+            if (not isinstance(shots, list) or not shots
+                    or not all(isinstance(v, str) and v.strip() for v in shots)
+                    or len(set(shots)) != len(shots)):
+                raise ValueError("ordered shot IDs required")
+            p = _relative(root, seg["file"])
+            if p in paths or p.suffix.lower() != ".mp4":
+                raise ValueError("duplicate segment or invalid MP4 extension")
+            paths.add(p)
+            if rows:
+                expected = [key for key, a, b in rows if a < end-.001 and start+.001 < b]
+                if shots != expected or end > rows[-1][2] + .001:
+                    raise ValueError(f"interval mismatch, expected shots {expected}")
+                if role == "opening" and (start > .001 or abs(end-rows[:5][-1][2]) > .001):
+                    raise ValueError("opening must cover exactly the first five shots")
+                if role == "ending" and abs(end-rows[-1][2]) > .001:
+                    raise ValueError("ending must reach the last shot's end")
+                if role == "middle" and (start == 0 or end >= rows[-1][2]):
+                    raise ValueError("middle preview must be internal to the film")
+            if root:
+                info = probe_video(p)
+                if abs(info["duration_s"] - (end-start)) * info["fps"] > 1.001:
+                    raise ValueError(f"{p.name} duration does not match declared interval")
+                if not info["has_motion"]:
+                    raise ValueError("static preview has no visual change")
+                key = info["visual_sha256"]
+                if key in visuals:
+                    raise ValueError("duplicate decoded preview content")
+                visuals.add(key)
+        except Exception as exc:
+            errors.append(f"segments[{i}]: {exc}")
+    if not set(ROLES).issubset(roles):
+        errors.append(f"missing required segment roles: {sorted(set(ROLES)-roles)}")
+    for i, path in enumerate(stills):
+        try:
+            p = _relative(root, path)
+            if p in paths or p.suffix.lower() not in {".png", ".jpg", ".jpeg", ".bmp", ".webp"}:
+                raise ValueError(f"duplicate or invalid still path: {p}")
+            paths.add(p)
+            if root:
+                key = probe_still(p)["visual_sha256"]
+                if key in visuals:
+                    raise ValueError("duplicate decoded still content")
+                visuals.add(key)
+        except Exception as exc:
+            errors.append(f"key_stills[{i}]: {exc}")
+    return errors, []
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("file")
-    ap.add_argument("--project-root")
+    ap.add_argument("file", type=Path)
+    ap.add_argument("--project-root", type=Path)
     args = ap.parse_args()
     try:
-        doc = json.loads(Path(args.file).read_text(encoding="utf-8-sig"))
+        doc = json.loads(args.file.read_text("utf-8-sig"))
+        errors, _ = validate(doc, args.project_root)
     except Exception as exc:
-        print("ERROR: cannot read JSON: %s" % exc, file=sys.stderr); return 2
-    errs, warnings = validate(doc, args.project_root)
-    for w in warnings:
-        print("WARN: " + w)
-    if errs:
-        for e in errs:
-            print("ERROR: " + e, file=sys.stderr)
-        print("FAILED: %d animatic manifest error(s)" % len(errs), file=sys.stderr); return 1
-    print("OK: animatic manifest segments=%d, files verified=%s" % (len(doc.get("segments", [])), bool(args.project_root)))
+        print("ERROR:", exc, file=sys.stderr)
+        return 2
+    if errors:
+        for e in errors:
+            print("ERROR:", e, file=sys.stderr)
+        return 1
+    print("OK: animatic manifest", "media verified" if args.project_root else "structure only, no media verified")
     return 0
 
 

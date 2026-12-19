@@ -1,10 +1,10 @@
 {
-  "schema_version": "2.3.0",
+  "schema_version": "2.4.0",
   "thresholds": {
     "max_template_share": 0.25,
     "pure_text_card": 0.15,
-    "background_only": 0.20,
-    "hero_motion": 0.60,
+    "background_only": 0.2,
+    "hero_motion": 0.6,
     "boundary_match": 0.85,
     "depth_avg": 3.0,
     "depth_min": 3.0,
@@ -14,5 +14,5 @@
     "video_feel": 85.0
   },
   "distinct_layout_rule": "min(8, max(4, ceil(shot_count*0.25)))",
-  "note": "v2.3.0 single source of truth for anti-pseudo-PPT thresholds; check_anti_ppt.py reads this config."
+  "note": "Layout diversity, same layout run and template share trigger director review only. Other limits are hard requirements. Motion proxy is not a story verdict."
 }

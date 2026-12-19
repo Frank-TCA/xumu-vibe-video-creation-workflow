@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.4.0",
+  "capabilities_sha256": "<sha256>",
+  "storyboard_sha256": "<sha256>",
+  "trials": [
+    {
+      "shot_id": "S05",
+      "normal": "04_assets/selection/proof/S05_contact.mp4",
+      "trigger_removed": "04_assets/selection/proof/S05_no_contact.mp4",
+      "observation": "正常接合后白环通过，禁用接合时仍卡住。须以本次试拍改写。",
+      "verdict": "pending"
+    }
+  ]
+}

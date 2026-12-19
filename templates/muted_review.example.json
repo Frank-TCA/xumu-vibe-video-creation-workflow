@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.4.0",
+  "reviewer_id": "example-viewer",
+  "blind_to_plan": true,
+  "video_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "without_explanatory_text": true,
+  "goal": "把消息送到对岸",
+  "obstacle": "接头处漏光",
+  "action": "值班员将接头压合",
+  "consequence": "环穿过接头",
+  "retell": "两岸都在转，缺角环过不去。接头合上后环才能向前。"
+}

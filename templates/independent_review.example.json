@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.4.0",
+  "reviewer_id": "example-viewer",
+  "blind_to_plan": true,
+  "video_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "order": [
+    "muted_no_copy",
+    "with_copy_audio",
+    "compare_plan"
+  ],
+  "knowledge": "通电无法保证通信",
+  "wrong_reading": "机房停电",
+  "why_excluded": "机房照明未改变",
+  "issues_open": [],
+  "verdict": "pass",
+  "events": [
+    {
+      "shot_id": "S05",
+      "before_s": 7.7,
+      "trigger_s": 8,
+      "result_s": 10,
+      "visible_evidence": "手指推合接头后才看到白环通过接缝",
+      "outcome_visible": true
+    },
+    {
+      "shot_id": "S07",
+      "before_s": 13.7,
+      "trigger_s": 14,
+      "result_s": 16,
+      "visible_evidence": "金色回执补上缺角后才看到排队的环继续前行",
+      "outcome_visible": true
+    }
+  ]
+}

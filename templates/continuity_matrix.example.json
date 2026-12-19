@@ -1,19 +1,20 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "2.4.0",
   "project": "example",
   "source": "02_story/storyboard.json",
   "summary": {
-    "pair_count": 4,
-    "pair_pass_count": 4,
+    "pair_count": 6,
+    "pair_pass_count": 6,
     "pair_pass_ratio": 1.0,
-    "avg_link_strength": 4.25,
+    "avg_link_strength": 4.333,
     "primary_link_types": [
       "action_match",
+      "color_match",
       "motion_match",
       "object_match",
       "shape_match"
     ],
-    "primary_link_type_count": 4,
+    "primary_link_type_count": 5,
     "same_primary_link_run_max": 1
   },
   "pairs": [
@@ -21,77 +22,116 @@
       "pair_id": "P01",
       "from_shot": "S01",
       "to_shot": "S02",
-      "primary_link": "shape_match",
+      "primary_link": "motion_match",
       "secondary_links": [
-        "motion_match",
         "sound_bridge"
       ],
-      "carried_anchor": "知识晶体裂开的三块 → S02 数据图三根柱",
-      "screen_anchor": "画面中心 → 左三分",
-      "motion_direction": "由中心向右下展开（↘）",
-      "cut_on_action": false,
-      "sound_bridge": "whoosh 尾音 0.2s 带入 S02 的 beat 1 riser",
-      "beat_index": 1,
+      "carried_anchor": "白环离槽",
+      "screen_anchor": "两岸机房 → 风扇与白环",
+      "motion_direction": "向右",
+      "cut_on_action": true,
+      "sound_bridge": "同一段 BGM 保持连续，2 秒重拍进入下镜",
+      "beat_index": 4,
       "link_strength": 4,
+      "notes": "近岸空槽和空中缺角环同时可见",
       "pass": true,
-      "review_note": "示例：边界两帧形状/位置/声音承接清楚"
+      "review_note": "计划连接，需核对实际边界两侧的白环离槽"
     },
     {
       "pair_id": "P02",
       "from_shot": "S02",
       "to_shot": "S03",
-      "primary_link": "motion_match",
+      "primary_link": "object_match",
       "secondary_links": [
-        "shape_match",
         "sound_bridge"
       ],
-      "carried_anchor": "向上生长的三根数据柱 → S03 三层结构的竖向层叠",
-      "screen_anchor": "左三分 → 画面中心",
-      "motion_direction": "向上生长（↑）",
-      "cut_on_action": true,
-      "sound_bridge": "click 尾音 + 0.15s 静默后 S03 swoosh",
-      "beat_index": 2,
+      "carried_anchor": "白环右移",
+      "screen_anchor": "风扇与白环 → 回弹的白环",
+      "motion_direction": "向右",
+      "cut_on_action": false,
+      "sound_bridge": "同一段 BGM 保持连续，4 秒重拍进入下镜",
+      "beat_index": 8,
       "link_strength": 4,
+      "notes": "风扇转叶和空槽同时入画",
       "pass": true,
-      "review_note": "示例：边界两帧形状/位置/声音承接清楚"
+      "review_note": "计划连接，需核对实际边界两侧的白环右移"
     },
     {
       "pair_id": "P03",
       "from_shot": "S03",
       "to_shot": "S04",
-      "primary_link": "action_match",
+      "primary_link": "shape_match",
       "secondary_links": [
-        "shape_match",
         "sound_bridge"
       ],
-      "carried_anchor": "三层结构拆解后的中心光点 → S04 聚合爆点",
-      "screen_anchor": "中心 → 中心",
-      "motion_direction": "由外向内聚合（→ ←）",
+      "carried_anchor": "白环回弹",
+      "screen_anchor": "回弹的白环 → 值班员的手",
+      "motion_direction": "向左回弹",
       "cut_on_action": false,
-      "sound_bridge": "swoosh 尾音衔接 S04 riser 起势",
-      "beat_index": 3,
+      "sound_bridge": "同一段 BGM 保持连续，6 秒重拍进入下镜",
+      "beat_index": 12,
       "link_strength": 4,
+      "notes": "白环前端碰到边缘后回弹",
       "pass": true,
-      "review_note": "示例：边界两帧形状/位置/声音承接清楚"
+      "review_note": "计划连接，需核对实际边界两侧的白环回弹"
     },
     {
       "pair_id": "P04",
       "from_shot": "S04",
       "to_shot": "S05",
-      "primary_link": "object_match",
+      "primary_link": "action_match",
       "secondary_links": [
-        "color_match",
         "sound_bridge"
       ],
-      "carried_anchor": "爆出的高亮光点 → S05 闭合的签名印记",
-      "screen_anchor": "中心 → 中心",
-      "motion_direction": "由中心向外扩散后收束为印记（↗ → ●）",
+      "carried_anchor": "手指靠近接头",
+      "screen_anchor": "值班员的手 → 接头咬合处",
+      "motion_direction": "左向右",
       "cut_on_action": true,
-      "sound_bridge": "impact 低频尾音 + 0.25s 静默 → S05 chime",
-      "beat_index": 4,
+      "sound_bridge": "同一段 BGM 保持连续，8 秒重拍进入下镜",
+      "beat_index": 16,
       "link_strength": 5,
+      "notes": "第二枚环顶在第一枚之后",
       "pass": true,
-      "review_note": "示例：边界两帧形状/位置/声音承接清楚"
+      "review_note": "计划连接，需核对实际边界两侧的手指靠近接头"
+    },
+    {
+      "pair_id": "P05",
+      "from_shot": "S05",
+      "to_shot": "S06",
+      "primary_link": "motion_match",
+      "secondary_links": [
+        "sound_bridge"
+      ],
+      "carried_anchor": "白环通过接头",
+      "screen_anchor": "接头咬合处 → 缺角槽",
+      "motion_direction": "向右",
+      "cut_on_action": true,
+      "sound_bridge": "同一段 BGM 保持连续，12 秒重拍进入下镜",
+      "beat_index": 24,
+      "link_strength": 5,
+      "notes": "缝合前后环境灯不变，白环从接缝穿过",
+      "pass": true,
+      "review_note": "计划连接，需核对实际边界两侧的白环通过接头"
+    },
+    {
+      "pair_id": "P06",
+      "from_shot": "S06",
+      "to_shot": "S07",
+      "primary_link": "color_match",
+      "secondary_links": [
+        "sound_bridge"
+      ],
+      "carried_anchor": "金色回执左行",
+      "screen_anchor": "缺角槽 → 解除阻塞的导轨",
+      "motion_direction": "向左",
+      "cut_on_action": true,
+      "sound_bridge": "同一段 BGM 保持连续，14 秒重拍进入下镜",
+      "beat_index": 28,
+      "link_strength": 4,
+      "notes": "接收槽先闭合，回执再反向飞出",
+      "pass": true,
+      "review_note": "计划连接，需核对实际边界两侧的金色回执左行"
     }
-  ]
+  ],
+  "basis": "分镜设计预测，仅检查接续安排。真实连续性由样片与成片审片端判定。"
 }

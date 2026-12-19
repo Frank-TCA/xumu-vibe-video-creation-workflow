@@ -1,0 +1,23 @@
+{
+  "schema_version": "2.4.0",
+  "needs": {
+    "duration": "18秒，仅测试",
+    "style": "双岸通信剖面",
+    "aspect": "16:9",
+    "quality": "320x180测试",
+    "fps": "30",
+    "music": "节拍测试音",
+    "voice": "不要口播",
+    "sfx": "不要音效",
+    "deliverables": "测试母版"
+  },
+  "outputs": [
+    {
+      "id": "master",
+      "width": 320,
+      "height": 180,
+      "fps": 30,
+      "audio": true
+    }
+  ]
+}

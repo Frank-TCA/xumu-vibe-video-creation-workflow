@@ -1,0 +1,720 @@
+{
+  "schema_version": "2.4.0",
+  "project": "example",
+  "total_duration_sec": 18,
+  "hook_variant": "B",
+  "memory_points": [
+    {
+      "id": "M01",
+      "type": "counterintuitive_line",
+      "text": "通电就等于能通信吗？"
+    },
+    {
+      "id": "M02",
+      "type": "knowledge_device",
+      "text": "带缺角的环与反向回执"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "S01",
+      "scene_id": "SC01",
+      "act": 1,
+      "start": 0,
+      "duration": 2,
+      "copy_lines": [
+        "通了电，就能传信吗？"
+      ],
+      "beat_index": 0,
+      "downbeat_index": 0,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 0,
+          "downbeat_index": 0,
+          "description": "值班员按下发送键，缺角白环向右飞出"
+        },
+        {
+          "type": "reveal",
+          "time_sec": 0,
+          "downbeat_index": 0,
+          "description": "通了电，就能传信吗？"
+        }
+      ],
+      "shot_size": "大远景",
+      "composition": "两岸对称，近岸左下",
+      "subject_action": "值班员按下发送键，缺角白环向右飞出",
+      "bg_motion": "海风吹动缆绳",
+      "focus": "两岸机房",
+      "text_role": "subtitle",
+      "retention_task": "hook",
+      "memory_point_refs": [
+        "M01"
+      ],
+      "visual_peak": false,
+      "motif_before": "白环在槽内",
+      "motif_after": "白环离槽",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "向右",
+        "白环离槽"
+      ],
+      "motion_plan": [
+        "值班员按下发送键，缺角白环向右飞出",
+        "发送槽只剩一道缺口"
+      ],
+      "motion_layers": [
+        "两岸机房",
+        "海风吹动缆绳"
+      ],
+      "camera_move": "低机位缓推",
+      "transition_in": "hard_cut",
+      "exit_transition": "match_cut",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S01"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R01"
+      ],
+      "narrative_purpose": "任务进入等待",
+      "gaze_target": "两岸机房",
+      "narrative_link_to_next": "发送槽只剩一道缺口",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "栏杆剪影",
+        "两岸机房",
+        "海面余晖"
+      ],
+      "lighting": "夕阳从接头侧面照入",
+      "lens": "24mm 深焦",
+      "shot_function": "hook",
+      "state_change": "白环在槽内→白环离槽",
+      "visual_intensity": 4,
+      "shot_link": {
+        "to_shot": "S02",
+        "primary_link": "motion_match",
+        "secondary_links": [
+          "sound_bridge"
+        ],
+        "carried_anchor": "白环离槽",
+        "screen_anchor": "两岸机房 → 风扇与白环",
+        "motion_direction": "向右",
+        "cut_on_action": true,
+        "sound_bridge": "同一段 BGM 保持连续，2 秒重拍进入下镜",
+        "beat_index": 4,
+        "link_strength": 4,
+        "notes": "近岸空槽和空中缺角环同时可见"
+      },
+      "dramatization_ref": "B01",
+      "light_time": "夕阳从接头侧面照入",
+      "detail_notes": [
+        "近岸空槽和空中缺角环同时可见",
+        "夕阳从接头侧面照入",
+        "海风吹动缆绳"
+      ]
+    },
+    {
+      "shot_id": "S02",
+      "scene_id": "SC01",
+      "act": 1,
+      "start": 2,
+      "duration": 2,
+      "copy_lines": [
+        "通了电，就能传信吗？"
+      ],
+      "beat_index": 4,
+      "downbeat_index": 1,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 2,
+          "downbeat_index": 1,
+          "description": "风扇持续转动，白环沿线向右移动"
+        }
+      ],
+      "shot_size": "中景",
+      "composition": "机柜分列左右",
+      "subject_action": "风扇持续转动，白环沿线向右移动",
+      "bg_motion": "转叶投影扫过机箱",
+      "focus": "风扇与白环",
+      "text_role": "subtitle",
+      "retention_task": "promise",
+      "memory_point_refs": [
+        "M01"
+      ],
+      "visual_peak": false,
+      "motif_before": "白环离槽",
+      "motif_after": "白环接近中继口",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "向右",
+        "白环右移"
+      ],
+      "motion_plan": [
+        "风扇持续转动，白环沿线向右移动",
+        "右侧接收槽仍空着"
+      ],
+      "motion_layers": [
+        "风扇与白环",
+        "转叶投影扫过机箱"
+      ],
+      "camera_move": "顺线横移",
+      "transition_in": "match_cut",
+      "exit_transition": "match_cut",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S02"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R01"
+      ],
+      "narrative_purpose": "两端各自供电正常",
+      "gaze_target": "风扇与白环",
+      "narrative_link_to_next": "右侧接收槽仍空着",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "机架框",
+        "风扇与白环",
+        "对岸空槽"
+      ],
+      "lighting": "长影扫过灯排",
+      "lens": "50mm 中景深",
+      "shot_function": "setup",
+      "state_change": "白环离槽→白环接近中继口",
+      "visual_intensity": 3,
+      "shot_link": {
+        "to_shot": "S03",
+        "primary_link": "object_match",
+        "secondary_links": [
+          "sound_bridge"
+        ],
+        "carried_anchor": "白环右移",
+        "screen_anchor": "风扇与白环 → 回弹的白环",
+        "motion_direction": "向右",
+        "cut_on_action": false,
+        "sound_bridge": "同一段 BGM 保持连续，4 秒重拍进入下镜",
+        "beat_index": 8,
+        "link_strength": 4,
+        "notes": "风扇转叶和空槽同时入画"
+      },
+      "dramatization_ref": "B02",
+      "light_time": "长影扫过灯排",
+      "detail_notes": [
+        "风扇转叶和空槽同时入画",
+        "长影扫过灯排",
+        "转叶投影扫过机箱"
+      ]
+    },
+    {
+      "shot_id": "S03",
+      "scene_id": "SC01",
+      "act": 2,
+      "start": 4,
+      "duration": 2,
+      "copy_lines": [
+        "为什么收不到回信？"
+      ],
+      "beat_index": 8,
+      "downbeat_index": 2,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 4,
+          "downbeat_index": 2,
+          "description": "白环撞到接头边缘，沿原路退开半步"
+        },
+        {
+          "type": "reveal",
+          "time_sec": 4,
+          "downbeat_index": 2,
+          "description": "为什么收不到回信？"
+        }
+      ],
+      "shot_size": "特写",
+      "composition": "接头占右三分",
+      "subject_action": "白环撞到接头边缘，沿原路退开半步",
+      "bg_motion": "空槽后风扇未停",
+      "focus": "回弹的白环",
+      "text_role": "subtitle",
+      "retention_task": "open_loop",
+      "memory_point_refs": [
+        "M01"
+      ],
+      "visual_peak": true,
+      "motif_before": "白环接近中继口",
+      "motif_after": "白环受阻",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "向左回弹",
+        "白环回弹"
+      ],
+      "motion_plan": [
+        "白环撞到接头边缘，沿原路退开半步",
+        "对岸空槽没有变化"
+      ],
+      "motion_layers": [
+        "回弹的白环",
+        "空槽后风扇未停"
+      ],
+      "camera_move": "跟随至急停",
+      "transition_in": "match_cut",
+      "exit_transition": "match_cut",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S03"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R02"
+      ],
+      "narrative_purpose": "发送端收不到回执",
+      "gaze_target": "回弹的白环",
+      "narrative_link_to_next": "对岸空槽没有变化",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "金属边线",
+        "回弹的白环",
+        "虚化空槽"
+      ],
+      "lighting": "缝中斜光被白环短暂切断",
+      "lens": "100mm 微距",
+      "shot_function": "turn",
+      "state_change": "白环接近中继口→白环受阻",
+      "visual_intensity": 5,
+      "shot_link": {
+        "to_shot": "S04",
+        "primary_link": "shape_match",
+        "secondary_links": [
+          "sound_bridge"
+        ],
+        "carried_anchor": "白环回弹",
+        "screen_anchor": "回弹的白环 → 值班员的手",
+        "motion_direction": "向左回弹",
+        "cut_on_action": false,
+        "sound_bridge": "同一段 BGM 保持连续，6 秒重拍进入下镜",
+        "beat_index": 12,
+        "link_strength": 4,
+        "notes": "白环前端碰到边缘后回弹"
+      },
+      "dramatization_ref": "B03",
+      "light_time": "缝中斜光被白环短暂切断",
+      "detail_notes": [
+        "白环前端碰到边缘后回弹",
+        "缝中斜光被白环短暂切断",
+        "空槽后风扇未停"
+      ]
+    },
+    {
+      "shot_id": "S04",
+      "scene_id": "SC01",
+      "act": 2,
+      "start": 6,
+      "duration": 2,
+      "copy_lines": [
+        "为什么收不到回信？"
+      ],
+      "beat_index": 12,
+      "downbeat_index": 3,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 6,
+          "downbeat_index": 3,
+          "description": "下一枚待发环挤在出口，值班员把手移向接头"
+        }
+      ],
+      "shot_size": "近景",
+      "composition": "斜向队列压入中心",
+      "subject_action": "下一枚待发环挤在出口，值班员把手移向接头",
+      "bg_motion": "第二枚白环缓慢颤动",
+      "focus": "值班员的手",
+      "text_role": "subtitle",
+      "retention_task": "open_loop",
+      "memory_point_refs": [
+        "M01"
+      ],
+      "visual_peak": false,
+      "motif_before": "白环受阻",
+      "motif_after": "待发环挤在出口",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "左向右",
+        "手指靠近接头"
+      ],
+      "motion_plan": [
+        "下一枚待发环挤在出口，值班员把手移向接头",
+        "堆叠的环撑开导轨"
+      ],
+      "motion_layers": [
+        "值班员的手",
+        "第二枚白环缓慢颤动"
+      ],
+      "camera_move": "沿导轨后撤",
+      "transition_in": "match_cut",
+      "exit_transition": "match_cut",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S04"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R02"
+      ],
+      "narrative_purpose": "停顿影响了后续任务",
+      "gaze_target": "值班员的手",
+      "narrative_link_to_next": "堆叠的环撑开导轨",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "队尾的环",
+        "值班员的手",
+        "中继口"
+      ],
+      "lighting": "暮色中手指投影拉长",
+      "lens": "50mm 浅景深",
+      "shot_function": "escalate",
+      "state_change": "白环受阻→待发环挤在出口",
+      "visual_intensity": 4,
+      "shot_link": {
+        "to_shot": "S05",
+        "primary_link": "action_match",
+        "secondary_links": [
+          "sound_bridge"
+        ],
+        "carried_anchor": "手指靠近接头",
+        "screen_anchor": "值班员的手 → 接头咬合处",
+        "motion_direction": "左向右",
+        "cut_on_action": true,
+        "sound_bridge": "同一段 BGM 保持连续，8 秒重拍进入下镜",
+        "beat_index": 16,
+        "link_strength": 5,
+        "notes": "第二枚环顶在第一枚之后"
+      },
+      "dramatization_ref": "B04",
+      "light_time": "暮色中手指投影拉长",
+      "detail_notes": [
+        "第二枚环顶在第一枚之后",
+        "暮色中手指投影拉长",
+        "第二枚白环缓慢颤动"
+      ]
+    },
+    {
+      "shot_id": "S05",
+      "scene_id": "SC02",
+      "act": 2,
+      "start": 8,
+      "duration": 4,
+      "copy_lines": [
+        "接头还差最后一截。"
+      ],
+      "beat_index": 16,
+      "downbeat_index": 4,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 8,
+          "downbeat_index": 4,
+          "description": "手指沿导轨推接头，漏光消失，两端咬合"
+        },
+        {
+          "type": "reveal",
+          "time_sec": 8,
+          "downbeat_index": 4,
+          "description": "接头还差最后一截。"
+        },
+        {
+          "type": "hero_event",
+          "time_sec": 10,
+          "downbeat_index": 5,
+          "description": "白环越过原来的缺口"
+        }
+      ],
+      "shot_size": "微距",
+      "composition": "缺口靠中心偏右",
+      "subject_action": "手指沿导轨推接头，漏光消失，两端咬合",
+      "bg_motion": "背景机柜反光滑过",
+      "focus": "接头咬合处",
+      "text_role": "subtitle",
+      "retention_task": "reward",
+      "memory_point_refs": [
+        "M02"
+      ],
+      "visual_peak": true,
+      "motif_before": "待发环挤在出口",
+      "motif_after": "白环越过已接合的接口",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "向右",
+        "白环通过接头"
+      ],
+      "motion_plan": [
+        "手指沿导轨推接头，漏光消失，两端咬合",
+        "白环越过原来的缺口"
+      ],
+      "motion_layers": [
+        "接头咬合处",
+        "背景机柜反光滑过"
+      ],
+      "camera_move": "焦点从指尖转向接缝",
+      "transition_in": "match_cut",
+      "exit_transition": "match_cut",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S05"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R03"
+      ],
+      "narrative_purpose": "消息可以继续向前",
+      "gaze_target": "接头咬合处",
+      "narrative_link_to_next": "白环越过原来的缺口",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "指尖轮廓",
+        "接头咬合处",
+        "空槽反光"
+      ],
+      "lighting": "接口下的漏光收窄至消失",
+      "lens": "100mm 微距",
+      "shot_function": "evidence",
+      "state_change": "待发环挤在出口→白环越过已接合的接口",
+      "visual_intensity": 5,
+      "shot_link": {
+        "to_shot": "S06",
+        "primary_link": "motion_match",
+        "secondary_links": [
+          "sound_bridge"
+        ],
+        "carried_anchor": "白环通过接头",
+        "screen_anchor": "接头咬合处 → 缺角槽",
+        "motion_direction": "向右",
+        "cut_on_action": true,
+        "sound_bridge": "同一段 BGM 保持连续，12 秒重拍进入下镜",
+        "beat_index": 24,
+        "link_strength": 5,
+        "notes": "缝合前后环境灯不变，白环从接缝穿过"
+      },
+      "dramatization_ref": "B05",
+      "light_time": "接口下的漏光收窄至消失",
+      "detail_notes": [
+        "缝合前后环境灯不变，白环从接缝穿过",
+        "接口下的漏光收窄至消失",
+        "背景机柜反光滑过"
+      ]
+    },
+    {
+      "shot_id": "S06",
+      "scene_id": "SC02",
+      "act": 3,
+      "start": 12,
+      "duration": 2,
+      "copy_lines": [
+        "连上，才等得到回信。"
+      ],
+      "beat_index": 24,
+      "downbeat_index": 6,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 12,
+          "downbeat_index": 6,
+          "description": "白环嵌进对岸空槽，缺角化作金色回执向左飞出"
+        },
+        {
+          "type": "reveal",
+          "time_sec": 12,
+          "downbeat_index": 6,
+          "description": "连上，才等得到回信。"
+        }
+      ],
+      "shot_size": "特写",
+      "composition": "接收端在右三分",
+      "subject_action": "白环嵌进对岸空槽，缺角化作金色回执向左飞出",
+      "bg_motion": "叶片带动灯影旋转",
+      "focus": "缺角槽",
+      "text_role": "subtitle",
+      "retention_task": "payoff",
+      "memory_point_refs": [
+        "M02"
+      ],
+      "visual_peak": false,
+      "motif_before": "白环越过已接合的接口",
+      "motif_after": "金色回执在路上",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "向左",
+        "金色回执左行"
+      ],
+      "motion_plan": [
+        "白环嵌进对岸空槽，缺角化作金色回执向左飞出",
+        "金色回执逆向沿缆线返回"
+      ],
+      "motion_layers": [
+        "缺角槽",
+        "叶片带动灯影旋转"
+      ],
+      "camera_move": "接住白环再反向横移",
+      "transition_in": "match_cut",
+      "exit_transition": "match_cut",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S06"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R04"
+      ],
+      "narrative_purpose": "对岸已收到消息",
+      "gaze_target": "缺角槽",
+      "narrative_link_to_next": "金色回执逆向沿缆线返回",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "缆线边缘",
+        "缺角槽",
+        "机柜灯排"
+      ],
+      "lighting": "回执金光向左划过接收槽",
+      "lens": "85mm 浅景深",
+      "shot_function": "payoff",
+      "state_change": "白环越过已接合的接口→金色回执在路上",
+      "visual_intensity": 3,
+      "shot_link": {
+        "to_shot": "S07",
+        "primary_link": "color_match",
+        "secondary_links": [
+          "sound_bridge"
+        ],
+        "carried_anchor": "金色回执左行",
+        "screen_anchor": "缺角槽 → 解除阻塞的导轨",
+        "motion_direction": "向左",
+        "cut_on_action": true,
+        "sound_bridge": "同一段 BGM 保持连续，14 秒重拍进入下镜",
+        "beat_index": 28,
+        "link_strength": 4,
+        "notes": "接收槽先闭合，回执再反向飞出"
+      },
+      "dramatization_ref": "B06",
+      "light_time": "回执金光向左划过接收槽",
+      "detail_notes": [
+        "接收槽先闭合，回执再反向飞出",
+        "回执金光向左划过接收槽",
+        "叶片带动灯影旋转"
+      ]
+    },
+    {
+      "shot_id": "S07",
+      "scene_id": "SC02",
+      "act": 3,
+      "start": 14,
+      "duration": 4,
+      "copy_lines": [
+        "连上，才等得到回信。"
+      ],
+      "beat_index": 28,
+      "downbeat_index": 7,
+      "change_events": [
+        {
+          "type": "cut",
+          "time_sec": 14,
+          "downbeat_index": 7,
+          "description": "金色回执填上发送槽的缺角，排队的环继续前行"
+        },
+        {
+          "type": "hero_event",
+          "time_sec": 16,
+          "downbeat_index": 8,
+          "description": "值班员松开手"
+        }
+      ],
+      "shot_size": "大远景",
+      "composition": "两岸对称，近岸左下",
+      "subject_action": "金色回执填上发送槽的缺角，排队的环继续前行",
+      "bg_motion": "海风吹动缆绳",
+      "focus": "解除阻塞的导轨",
+      "text_role": "subtitle",
+      "retention_task": "callback",
+      "memory_point_refs": [
+        "M02"
+      ],
+      "visual_peak": true,
+      "motif_before": "金色回执在路上",
+      "motif_after": "发送槽闭合，队列继续移动",
+      "visual_metaphor": "用缺角环代表待确认的消息",
+      "motion_verbs": [
+        "向右",
+        "队列前行"
+      ],
+      "motion_plan": [
+        "金色回执填上发送槽的缺角，排队的环继续前行",
+        "值班员松开手"
+      ],
+      "motion_layers": [
+        "解除阻塞的导轨",
+        "海风吹动缆绳"
+      ],
+      "camera_move": "从槽口退回开场机位",
+      "transition_in": "match_cut",
+      "exit_transition": "hold",
+      "sfx_layer": [],
+      "sfx": [],
+      "assets": [
+        "lookkit/ring",
+        "lookkit/S07"
+      ],
+      "safe_note": "接缝与运动路径在上部，字幕跨镜保持在底部安全区内",
+      "rewrite_ref": [
+        "R04"
+      ],
+      "narrative_purpose": "等待解除，两端形成往返通信",
+      "gaze_target": "解除阻塞的导轨",
+      "narrative_link_to_next": "值班员松开手",
+      "memory_symbol_ref": "ring",
+      "depth_layers": [
+        "近岸发送槽",
+        "解除阻塞的导轨",
+        "海面余晖"
+      ],
+      "lighting": "相同夕阳下近岸缺角被金光填满",
+      "lens": "24mm 深焦",
+      "shot_function": "callback",
+      "state_change": "金色回执在路上→发送槽闭合，队列继续移动",
+      "visual_intensity": 4,
+      "shot_link": {
+        "to_shot": null,
+        "primary_link": "none",
+        "secondary_links": [],
+        "carried_anchor": "发送槽补全缺角",
+        "screen_anchor": "近岸左下",
+        "motion_direction": "向右",
+        "cut_on_action": false,
+        "sound_bridge": "BGM 结束",
+        "beat_index": 36,
+        "link_strength": 0,
+        "notes": "收尾"
+      },
+      "dramatization_ref": "B07",
+      "light_time": "相同夕阳下近岸缺角被金光填满",
+      "detail_notes": [
+        "回到开场的机位，电源灯始终亮着，只有缺口和队列改变",
+        "相同夕阳下近岸缺角被金光填满",
+        "海风吹动缆绳"
+      ]
+    }
+  ],
+  "fps": 30
+}

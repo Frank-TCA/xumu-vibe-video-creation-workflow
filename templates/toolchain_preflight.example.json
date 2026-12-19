@@ -1,24 +1,84 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.4.0",
   "project": "example",
   "gate3_mode": "provisional",
   "local_probe": {
-    "node": "v22.x available",
-    "ffmpeg": "available",
-    "chrome_headless": "available",
-    "hyperframes": "available (default timeline)",
-    "canvas25d": "self-built Canvas 2D parallax layers available",
-    "threejs": "available via bundled JS if needed",
-    "blender": "not installed / not requested"
+    "canvas25d": "仅为示例，正式项目从 02_story/capabilities.json 和运行实测取值"
   },
-  "shots": ["S01", "S02", "S03", "S04", "S05"],
+  "shots": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+  ],
   "routes": [
-    {"shot_id": "S01", "planned_engine": "canvas25d", "integration_mode": "embedded_canvas25d", "feasibility": "ready", "risk": "low", "fallback_engine": "canvas2d", "notes": "晶体裂纹/粒子在主时间线内嵌入 Canvas 2.5D 分层"},
-    {"shot_id": "S02", "planned_engine": "canvas25d", "integration_mode": "embedded_canvas25d", "feasibility": "ready", "risk": "low", "fallback_engine": "canvas2d", "notes": "三栏数据柱生长与数字滚动"},
-    {"shot_id": "S03", "planned_engine": "canvas25d", "integration_mode": "embedded_canvas25d", "feasibility": "proof_needed", "risk": "medium", "fallback_engine": "canvas2d", "notes": "剖开三层结构需 proof 验证可读与景深；不达标降级会影响分镜表达，须回关口3"},
-    {"shot_id": "S04", "planned_engine": "canvas25d", "integration_mode": "embedded_canvas25d", "feasibility": "ready", "risk": "low", "fallback_engine": "canvas2d", "notes": "聚合光爆与关键数字"},
-    {"shot_id": "S05", "planned_engine": "canvas25d", "integration_mode": "embedded_canvas25d", "feasibility": "ready", "risk": "low", "fallback_engine": "canvas2d", "notes": "印记闭合与金句/CTA"}
+    {
+      "shot_id": "S01",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "ready",
+      "risk": "low",
+      "fallback_engine": "canvas2d",
+      "notes": "近岸空槽和空中缺角环同时可见"
+    },
+    {
+      "shot_id": "S02",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "ready",
+      "risk": "low",
+      "fallback_engine": "canvas2d",
+      "notes": "风扇转叶和空槽同时入画"
+    },
+    {
+      "shot_id": "S03",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "ready",
+      "risk": "low",
+      "fallback_engine": "canvas2d",
+      "notes": "白环前端碰到边缘后回弹"
+    },
+    {
+      "shot_id": "S04",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "ready",
+      "risk": "low",
+      "fallback_engine": "canvas2d",
+      "notes": "第二枚环顶在第一枚之后"
+    },
+    {
+      "shot_id": "S05",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "proof_needed",
+      "risk": "high",
+      "fallback_engine": "canvas2d",
+      "notes": "缝合前后环境灯不变，白环从接缝穿过"
+    },
+    {
+      "shot_id": "S06",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "ready",
+      "risk": "low",
+      "fallback_engine": "canvas2d",
+      "notes": "接收槽先闭合，回执再反向飞出"
+    },
+    {
+      "shot_id": "S07",
+      "planned_engine": "canvas25d",
+      "integration_mode": "embedded_canvas25d",
+      "feasibility": "ready",
+      "risk": "low",
+      "fallback_engine": "canvas2d",
+      "notes": "回到开场的机位，电源灯始终亮着，只有缺口和队列改变"
+    }
   ],
   "return_to_gate3_if_downgraded": true,
-  "director_note": "S03 的剖开演出是本片核心证据，若 proof 不达标不得悄悄改为文字卡；必须回关口3重确认分镜或改用已批准的 Blender/Three.js 路线。"
+  "director_note": "S05 接合手指不能遮挡缝隙，如降级改变关键信息，回关口3重新确认。"
 }

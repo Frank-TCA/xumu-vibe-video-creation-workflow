@@ -1,11 +1,16 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.4.0",
   "stage": "stage0",
   "project": "example",
-  "date": "2026-12-19",
-  "source_data": "references/archive/projects.json（清单 v2.0，340 仓）",
-  "scanned_total": 340,
+  "query": "信号回执 往返 矢量 讲解 动画 WebGL 3D 分镜",
+  "targets": [
+    "第一封回信",
+    "传不过去的圆环"
+  ],
+  "cases": [],
+  "source_data": "references/archive/projects.json",
   "expected_total": 340,
+  "scanned_total": 340,
   "scanned_by_category": {
     "P00": 46,
     "P01": 13,
@@ -24,89 +29,84 @@
     "P14": 20,
     "P15": 24
   },
-  "scan_method": "全量 340 仓逐条/按 16 能力域遍历 + 关键词检索；不是只查 star 常用库；记录参考、改造、弃用与自研理由",
+  "scan_method": "lexical-v1/340: name 4, note 3, subject 1, local cases 4; zero scores included",
+  "coverage_note": "仅示范导演决策结构，项目检索须重新执行。以下动作为自拟构思，未声称已读源码或试用。",
   "reference_hits": [
     {
-      "id": "VK-320",
-      "name": "dacnay816y62-hub/cinema-dna-21x9x3",
-      "reference_type": "inspiration",
-      "used_for": "大远景/光影/镜头语言参考（仅参考，不采用）",
-      "notes": "许可未声明，只作风格与分镜灵感，不复制/不安装"
+      "id": "VK-048",
+      "name": "motion-canvas/motion-canvas",
+      "reference_type": "metadata",
+      "used_for": "同形轮廓传递方向"
     },
     {
-      "id": "VK-322",
-      "name": "X-RayLuan/awesome-opus-5-5-video-prompts",
-      "reference_type": "reference_only",
-      "used_for": "大远景/光时间提示词灵感",
-      "notes": "只借鉴结构，导演改写为自己的视觉方案"
+      "id": "VK-052",
+      "name": "mrdoob/three.js",
+      "reference_type": "metadata",
+      "used_for": "海峡两岸位置关系"
     },
     {
-      "id": "VK-325",
-      "name": "pmndrs/postprocessing",
-      "reference_type": "candidate_to_adapt",
-      "used_for": "景深/光晕/调色参考，若选 WebGL 路线再评估",
-      "notes": "非强制采用；由导演按画面/性能决定"
-    },
-    {
-      "id": "VK-311",
-      "name": "blender/blender",
-      "reference_type": "candidate_to_self_build",
-      "used_for": "微距材质/光线参考；也可自研 Canvas 2.5D 替代",
-      "notes": "不强制安装；先探测/许可/成本"
+      "id": "VK-001",
+      "name": "Vincentwei1021/video-shotcraft",
+      "reference_type": "metadata",
+      "used_for": "同一动作换景别"
     }
   ],
-  "per_scheme_refs": [
-    {
-      "scheme": "示例方案 A",
-      "reference_ids": [
-        "VK-320",
-        "VK-322",
-        "VK-325"
-      ],
-      "decision": "reference_only_and_self_create",
-      "decision_note": "全量参考后不照搬任何仓库；大远景/微距/光时间用自研 Canvas 2.5D 实现，postprocessing 仅作后期参考。"
-    }
-  ],
-  "director_decision": "全量检索与参考完成；采用/优化/自研由导演综合故事感/画面感/电影感/爆款潜力最终决定；本示例选择参考后自研，不采用任何开源资产。",
-  "director_decision_basis": "参考池用于灵感与可行性验证，不是采用/评分/安装门槛；最终目标优先，不因 star/清单/评分替导演决定。",
   "reference_translations": [
     {
-      "ref_id": "VK-320",
-      "mechanism": "大远景建立+宽银幕地平线留白+光影时间",
-      "applied_to_shots": [
-        "S01",
-        "S05"
-      ],
-      "translation": "只借鉴空间构图与光影节奏，不复制素材；用于开场建立与结尾回扣。",
-      "decision": "reference_only"
+      "ref_id": "VK-048",
+      "mechanism": "同形轮廓传递方向",
+      "translation": "让去程圆环和返程缺口相互补全，先在二维试拍。",
+      "reason": "归档只提矢量讲解，未核实其具体实现。",
+      "level": "metadata",
+      "source": "https://github.com/motion-canvas/motion-canvas",
+      "decision": "self_create",
+      "applied_to_schemes": [
+        "第一封回信",
+        "传不过去的圆环"
+      ]
     },
     {
-      "ref_id": "VK-322",
-      "mechanism": "光线时段变化提示词结构",
-      "applied_to_shots": [
-        "S02",
-        "S03"
-      ],
-      "translation": "将冷蓝→暖金的时间变化转成自研 Canvas 2.5D 光色层。",
-      "decision": "borrow_mechanism"
+      "ref_id": "VK-052",
+      "mechanism": "海峡两岸位置关系",
+      "translation": "让发端在左、收端在右，回信方向反转。",
+      "reason": "先比较地理关系，不预设引擎。",
+      "level": "metadata",
+      "source": "https://github.com/mrdoob/three.js",
+      "decision": "reference_only",
+      "applied_to_schemes": [
+        "第一封回信"
+      ]
     },
     {
-      "ref_id": "VK-325",
-      "mechanism": "景深/后期质感处理思路",
-      "applied_to_shots": [
-        "S04"
+      "ref_id": "VK-001",
+      "mechanism": "同一动作换景别",
+      "translation": "切入等待的接口，用同一个缺口引导观众。",
+      "reason": "分镜配方待查看，未使用模板。",
+      "level": "metadata",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft",
+      "decision": "reference_only",
+      "applied_to_schemes": [
+        "传不过去的圆环"
+      ]
+    }
+  ],
+  "director_decision": "优先试验回信方向，让观众能把联接与通电区别开。",
+  "per_scheme_refs": [
+    {
+      "scheme": "第一封回信",
+      "reference_ids": [
+        "VK-048",
+        "VK-052"
       ],
-      "translation": "仅参考微距景深层次；本片用 Canvas 2.5D 分层景深自研实现。",
-      "decision": "reference_only"
+      "decision": "reference_only_and_self_create"
     },
     {
-      "ref_id": "VK-311",
-      "mechanism": "微距材质与体积光",
-      "applied_to_shots": [
-        "S04"
+      "scheme": "传不过去的圆环",
+      "reference_ids": [
+        "VK-048",
+        "VK-001"
       ],
-      "translation": "参考材质细节密度；未安装 Blender，不采用，改 Canvas 2.5D 微距细节。",
-      "decision": "reject"
+      "decision": "reference_only_and_self_create"
     }
   ]
 }

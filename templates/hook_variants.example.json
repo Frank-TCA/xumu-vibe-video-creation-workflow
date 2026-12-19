@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.4.0",
+  "variable": "opening_copy",
+  "A": {
+    "storyboard": "02_story/storyboard.json",
+    "direction": "02_story/direction.json",
+    "hypothesis": "陈述两岸仍有电，先建立常态"
+  },
+  "B": {
+    "storyboard": "02_story/storyboard_B.json",
+    "direction": "02_story/direction_B.json",
+    "hypothesis": "用疑问挑战通电即通网的直觉"
+  }
+}

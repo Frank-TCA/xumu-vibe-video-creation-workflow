@@ -1,34 +1,42 @@
 {
-  "schema_version": "2.0",
-  "project": "example",
-  "method": "frame_diff+context_cut",
+  "schema_version": "2.4.0",
+  "video_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "method": "manual frame pair inspection (example)",
   "cuts": [
     {
       "from_shot": "S01",
       "to_shot": "S02",
-      "cut_time": 2.0,
-      "frame_diff": 0.42,
+      "cut_time": 2,
       "detected": true
     },
     {
       "from_shot": "S02",
       "to_shot": "S03",
-      "cut_time": 4.0,
-      "frame_diff": 0.38,
+      "cut_time": 4,
       "detected": true
     },
     {
       "from_shot": "S03",
       "to_shot": "S04",
-      "cut_time": 6.0,
-      "frame_diff": 0.51,
+      "cut_time": 6,
       "detected": true
     },
     {
       "from_shot": "S04",
       "to_shot": "S05",
-      "cut_time": 8.0,
-      "frame_diff": 0.47,
+      "cut_time": 8,
+      "detected": true
+    },
+    {
+      "from_shot": "S05",
+      "to_shot": "S06",
+      "cut_time": 12,
+      "detected": true
+    },
+    {
+      "from_shot": "S06",
+      "to_shot": "S07",
+      "cut_time": 14,
       "detected": true
     }
   ]

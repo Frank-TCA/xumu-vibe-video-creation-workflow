@@ -114,13 +114,16 @@ def validate(dp, beatgrid=None):
     if not isinstance(sd, dict):
         errs.append("sound_design must be an object.")
     else:
-        if not isinstance(sd.get("sfx_layers"), list) or not sd.get("sfx_layers"):
-            errs.append("sound_design.sfx_layers required.")
-        if not isinstance(sd.get("sfx"), list) or not sd.get("sfx"):
-            errs.append("sound_design.sfx must list events.")
+        enabled = sd.get("sfx_enabled", True)
+        if not isinstance(enabled, bool):
+            errs.append("sound_design.sfx_enabled must be boolean")
+        for key in ("sfx_layers", "sfx"):
+            value = sd.get(key)
+            if not isinstance(value, list) or bool(value) != enabled:
+                errs.append(f"sound_design.{key} must be non-empty when enabled, [] when disabled")
         pbs = sd.get("per_beat_max_primary_sfx")
-        if not isinstance(pbs, int) or not (1 <= pbs <= 2):
-            errs.append("sound_design.per_beat_max_primary_sfx must be 1..2.")
+        if type(pbs) is not int or pbs not in ((1, 2) if enabled else (0,)):
+            errs.append("sound_design.per_beat_max_primary_sfx must be 1..2 if enabled, 0 if disabled")
         if not isinstance(sd.get("mix_policy"), str) or not sd.get("mix_policy", "").strip():
             errs.append("sound_design.mix_policy required.")
 

@@ -103,11 +103,52 @@
       "properties": {
         "per_beat_max_primary_sfx": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 2
+        },
+        "sfx_enabled": {
+          "type": "boolean"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "if": {
+        "required": [
+          "sfx_enabled"
+        ],
+        "properties": {
+          "sfx_enabled": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "per_beat_max_primary_sfx": {
+            "const": 0
+          },
+          "sfx_layers": {
+            "const": []
+          },
+          "sfx": {
+            "const": []
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "per_beat_max_primary_sfx": {
+            "minimum": 1
+          },
+          "sfx_layers": {
+            "type": "array",
+            "minItems": 1
+          },
+          "sfx": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
     },
     "mode_grammar": {
       "type": "object",

@@ -1,13 +1,41 @@
 {
-  "schema_version": "2.3.0",
-  "project": "example",
+  "schema_version": "2.4.0",
   "gates": [
-    {"gate_id": "gate0", "name": "爆款改写方案", "status": "confirmed", "confirmed_by": "user", "confirmed_at": "2026-12-19", "artifact_hash": "sha256:example", "confirmed_artifact": "01_rewrite/schemes.json"},
-    {"gate_id": "gate1", "name": "改写稿确认", "status": "confirmed", "confirmed_by": "user", "confirmed_at": "2026-12-19", "artifact_hash": "sha256:example", "confirmed_artifact": "01_rewrite/rewrite.md"},
-    {"gate_id": "gate2", "name": "9项需求 + brief确认", "status": "confirmed", "confirmed_by": "user", "confirmed_at": "2026-12-19", "artifact_hash": "sha256:example", "confirmed_artifact": "00_brief/brief.md"},
-    {"gate_id": "gate3", "name": "分镜采用/修改确认", "status": "pending", "confirmed_by": null, "confirmed_at": null, "artifact_hash": null, "confirmed_artifact": "02_story/storyboard.json"},
-    {"gate_id": "gate4", "name": "A/B样片采用/修改确认", "status": "pending", "confirmed_by": null, "confirmed_at": null, "artifact_hash": null, "confirmed_artifact": "03_preview/sample_first5.mp4"},
-    {"gate_id": "gate5", "name": "成片预览确认", "status": "pending", "confirmed_by": null, "confirmed_at": null, "artifact_hash": null, "confirmed_artifact": "08_export/final.mp4"}
-  ],
-  "notes": "v2.3.0 gate ledger. Stages: bundle --stage 3 requires gates 0-2 confirmed & gate3 pending; --stage 4/6 requires gate3 confirmed; --stage 9 requires gate4 confirmed; gate5 must be confirmed before delivery/phase10. Never mark confirmed without the user's actual reply."
+    {
+      "gate_id": "gate0",
+      "name": "爆款改写方案",
+      "status": "pending",
+      "confirmed_artifact": "01_rewrite/schemes.json"
+    },
+    {
+      "gate_id": "gate1",
+      "name": "改写稿",
+      "status": "pending",
+      "confirmed_artifact": "01_rewrite/rewrite.md"
+    },
+    {
+      "gate_id": "gate2",
+      "name": "九项需求",
+      "status": "pending",
+      "confirmed_artifact": "00_brief/brief.md"
+    },
+    {
+      "gate_id": "gate3",
+      "name": "分镜与预演",
+      "status": "pending",
+      "confirmed_artifact": "02_story/storyboard.json"
+    },
+    {
+      "gate_id": "gate4",
+      "name": "前五镜 A/B",
+      "status": "pending",
+      "confirmed_artifact": "07_qa/sample_manifest.json"
+    },
+    {
+      "gate_id": "gate5",
+      "name": "成片预览",
+      "status": "pending",
+      "confirmed_artifact": "07_qa/full_manifest.json"
+    }
+  ]
 }

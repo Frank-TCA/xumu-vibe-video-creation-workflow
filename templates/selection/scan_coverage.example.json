@@ -1,10 +1,21 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.4.0",
+  "stage": "stage4",
   "project": "example",
-  "date": "2026-12-18",
-  "source_data": "references/archive/projects.json（清单 v2.0，340 仓）",
-  "scanned_total": 340,
+  "query": "接头微距 遮挡 景深 灯光 Blender WebGL 3D 视差",
+  "targets": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+  ],
+  "cases": [],
+  "source_data": "references/archive/projects.json",
   "expected_total": 340,
+  "scanned_total": 340,
   "scanned_by_category": {
     "P00": 46,
     "P01": 13,
@@ -23,83 +34,67 @@
     "P14": 20,
     "P15": 24
   },
-  "local_and_registry_candidates": "另行计入 needs 候选池（不混入 340 仓计数）",
-  "initial_hits": [
-    "N01: C01,C02,C03",
-    "N02: ...",
-    "N03: ...",
-    "N04: ..."
-  ],
-  "deep_reviewed": [
-    "C01",
-    "C02",
-    "C03"
-  ],
-  "eligible": [
-    "C01",
-    "C02"
-  ],
-  "shortlisted": [
-    "C01",
-    "C02",
-    "C03"
-  ],
-  "excluded_reasons": {
-    "C03": "license unverified（未声明）— 仅候选，不入成片"
-  },
-  "coverage_note": "全量 340 仓检索/参考台账；不是只看常用库。reference_hits 仅记录被参考的项目，不要求采用/安装/评分。",
+  "scan_method": "lexical-v1/340: name 4, note 3, subject 1, local cases 4; zero scores included",
+  "coverage_note": "仅示范导演决策结构，项目检索须重新执行。以下动作为自拟构思，未声称已读源码或试用。",
   "reference_hits": [
     {
-      "id": "VK-320",
-      "name": "dacnay816y62-hub/cinema-dna-21x9x3",
-      "reference_type": "inspiration",
-      "used_for": "大远景/光影/镜头语言参考（仅参考，不采用）"
+      "id": "VK-052",
+      "name": "mrdoob/three.js",
+      "reference_type": "metadata",
+      "used_for": "固定空间与方向"
     },
     {
-      "id": "VK-322",
-      "name": "X-RayLuan/awesome-opus-5-5-video-prompts",
-      "reference_type": "reference_only",
-      "used_for": "大远景/光时间提示词灵感"
+      "id": "VK-311",
+      "name": "blender/blender",
+      "reference_type": "metadata",
+      "used_for": "近景接触遮挡"
     },
     {
       "id": "VK-325",
       "name": "pmndrs/postprocessing",
-      "reference_type": "candidate_to_adapt",
-      "used_for": "景深/质感后期参考，是否采用由导演决定"
+      "reference_type": "metadata",
+      "used_for": "焦点引导到接触点"
     }
   ],
-  "director_decision_file": "04_assets/selection/director_decision.md",
-  "reference_basis": "全量 340 检索后，参考 Cinema DNA 的宽银幕/光影、awesome prompts 的光时间结构、postprocessing 的景深思路；最终由导演决定自研 Canvas 2.5D 实现，不强制采用任何仓库。",
-  "stage": "stage4",
   "reference_translations": [
     {
-      "ref_id": "VK-320",
-      "mechanism": "大远景建立+宽银幕构图/光影",
+      "ref_id": "VK-052",
+      "mechanism": "固定空间与方向",
+      "translation": "回到同一机位，比较去程与回信，保留设备电源。",
+      "reason": "先用手绘验证方向，再判断是否需要三维。",
+      "level": "metadata",
+      "source": "https://github.com/mrdoob/three.js",
+      "decision": "self_create",
       "applied_to_shots": [
         "S01",
         "S05"
-      ],
-      "translation": "转译为开场大远景与结尾回扣的构图/光比，不复制素材；自研 Canvas 2.5D。",
-      "decision": "reference_only"
+      ]
     },
     {
-      "ref_id": "VK-322",
-      "mechanism": "光线时段/光色变化提示词结构",
+      "ref_id": "VK-311",
+      "mechanism": "近景接触遮挡",
+      "translation": "手指从侧面进入，观众能看清接头间的缝隙。",
+      "reason": "仅凭归档无法证明本机近景质感，暂不采用。",
+      "level": "metadata",
+      "source": "https://github.com/blender/blender",
+      "decision": "reject",
       "applied_to_shots": [
-        "S02",
-        "S03"
-      ],
-      "translation": "转译为冷蓝→暖金的时间变化光色层，服务用光线讲时间。",
-      "decision": "borrow_mechanism"
+        "S04"
+      ]
     },
     {
       "ref_id": "VK-325",
-      "mechanism": "景深/后期质感处理",
+      "mechanism": "焦点引导到接触点",
+      "translation": "保持缺口锐利，暂不做可能盖住缝隙的高光。",
+      "reason": "尚未验证后期对可读性的影响。",
+      "level": "metadata",
+      "source": "https://github.com/pmndrs/postprocessing",
+      "decision": "reference_only",
       "applied_to_shots": [
         "S04"
-      ],
-      "translation": "参考微距景深层次，性能与路线未采用，改用 Canvas 2.5D 分层景深自研。",
-      "decision": "reference_only"
+      ]
     }
-  ]
+  ],
+  "director_decision_file": "04_assets/selection/director_decision.md",
+  "reference_basis": "比较二维方向和三维接触，先保证缺口清晰可辨，导演选择自研。"
 }
