@@ -74,7 +74,8 @@
       "source": "https://github.com/mrdoob/three.js",
       "decision": "reference_only",
       "applied_to_schemes": [
-        "第一封回信"
+        "第一封回信",
+        "传不过去的圆环"
       ]
     },
     {
@@ -86,6 +87,7 @@
       "source": "https://github.com/Vincentwei1021/video-shotcraft",
       "decision": "reference_only",
       "applied_to_schemes": [
+        "第一封回信",
         "传不过去的圆环"
       ]
     }
@@ -96,7 +98,8 @@
       "scheme": "第一封回信",
       "reference_ids": [
         "VK-048",
-        "VK-052"
+        "VK-052",
+        "VK-001"
       ],
       "decision": "reference_only_and_self_create"
     },
@@ -104,6 +107,7 @@
       "scheme": "传不过去的圆环",
       "reference_ids": [
         "VK-048",
+        "VK-052",
         "VK-001"
       ],
       "decision": "reference_only_and_self_create"

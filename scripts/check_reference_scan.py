@@ -91,6 +91,8 @@ def _validate(data, project_root=None, stage=None):
                     or not nonempty(scheme.get("decision"))):
                 errs.append("invalid per_scheme_refs entry: " + str(key))
                 continue
+            if len(set(ids)) < 3:
+                errs.append("at least three distinct references per scheme: "+key)
             mapping[key] = set(ids)
         if set(mapping) != set(targets):
             errs.append("each stage0 scheme/event needs its own references and decision")

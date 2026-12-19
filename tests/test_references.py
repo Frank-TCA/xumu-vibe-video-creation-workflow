@@ -65,6 +65,17 @@ class SearchTest(unittest.TestCase):
         self.b["reference_translations"][0]["decision"] = "adapt"
         self.assertTrue(validate(scan(self.project, "4", decisions=self.b), self.project))
 
+    def test_three_references_per_scheme(self):
+        partial=deepcopy(self.a)
+        missing=partial["per_scheme_refs"][0]["reference_ids"].pop()
+        for item in partial["reference_translations"]:
+            if item["ref_id"]==missing:
+                item["applied_to_schemes"].remove(partial["targets"][0])
+        actual=scan(self.project,"0",decisions=partial)
+        self.assertIn("per scheme"," ".join(validate(actual,self.project,"0")))
+        for item in self.a["reference_translations"]:item["decision"]="reject"
+        self.assertFalse(validate(scan(self.project,"0",decisions=self.a),self.project,"0"))
+
     def test_director_can_reject_everything(self):
         for item in self.b["reference_translations"]:
             item["decision"] = "reject"
