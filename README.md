@@ -6,7 +6,7 @@
 
 叙幕从一段文案出发，让观众跟着一个人或一件物品经历阻碍、选择和后果，在画面里看懂原理。你决定讲什么、采用哪一版。AI 导演负责怎么拍。配套脚本记录每次选择，核对分镜、样片和成片，帮助发现“稿子写到了，画面却没演出来”的地方。
 
-[开始创作](#开始创作) · [六个确认关口](#六个确认关口) · [安装与自检](#安装与自检) · [制作规范](references/workflow.md) · [执行手册](references/runbook.md)
+[开始创作](#开始创作) · [六个确认关口](#六个确认关口) · [环境依赖与安装自检](#环境依赖与安装自检) · [制作规范](references/workflow.md) · [执行手册](references/runbook.md)
 
 ## 开始创作
 
@@ -77,17 +77,42 @@
 
 帧差能说明像素发生了变化。字幕飞入、背景粒子和角色动作都可能让数值升高，所以还要对照渲染日志与画面，判断变化究竟来自哪里。重复构图会提示导演复核，允许回到同一机位呈现前后反差。详见[导演工作台](references/director-guide.md)、[媒体验证](references/media-validation.md)和[验收阈值](config/thresholds.json)。
 
-## 安装与自检
+## 环境依赖与安装自检
 
-将完整的 `xumu-vibe-video-creation-workflow` 文件夹放进 Harness 技能目录。Windows 默认位置为 `$HOME/.dsh/skills/xumu-vibe-video-creation-workflow`。确认该目录下能直接看到 [SKILL.md](SKILL.md)，并保留 `.gitignore`、`scripts`、`config`、`references`、`templates`、`schemas` 和 `tests`。
+### 1. 最低环境
 
-| 用途 | 需要准备 |
-| --- | --- |
-| 脚本与快速检查 | Python 3.10 或以上，核心脚本使用标准库 |
-| 媒体验收与完整测试 | 命令行可找到 `ffmpeg` 和 `ffprobe`，测试编码用到 libx264 和 AAC |
-| 在 Harness 中创作 | 按技能入口先加载 `openmontage-video-knowledge`，再加载叙幕。根据镜头需要选择已有的 HyperFrames、Remotion、Canvas、Three.js、Blender 等工具 |
+| 依赖 | 版本/要求 | 用在哪里 | 是否随本技能安装 |
+| --- | --- | --- | --- |
+| **操作系统** | Windows 10/11、macOS、Linux | 全部脚本与项目目录 | — |
+| **Python** | **3.10 或以上**（`python --version`） | `scripts/*.py`、`xumu.py`、各校验器；核心脚本只用 **Python 标准库**，无需 `pip install` 第三方包 | 否，需要本机已有 |
+| **FFmpeg + ffprobe** | 命令行 PATH 可找到；完整测试需 **libx264** 编码器；视频音轨使用 **AAC** | 阶段 6/9 媒体验证、`prepare_review.py`、`measure_render.py`、抽帧/解码/时长/帧率/音轨/响度检查、`check_repo.py --full` | 否，需要本机已有 |
+| **Git**（可选） | 2.x | 仅更新仓库/推送远端时使用；运行工作流脚本不依赖 Git remote | 否 |
+| **DeepSeek Harness** | 已安装并启用本技能 | 在 DSH 会话中加载 `xumu-vibe-video-creation-workflow` | 否 |
+| **`openmontage-video-knowledge`** | 独立技能，不在本技能包内 | 开工前查镜头、动作、光影、声音与动效知识 | 否，需另行安装 |
 
-安装包不含 `openmontage-video-knowledge`、渲染引擎或 FFmpeg。以下 PowerShell 命令从任意目录检查**已安装的副本**。只想检查文件、归档和示例时，去掉 `--full`。
+**最小可运行检查（不需要 FFmpeg）**：
+
+```powershell
+python -B -X utf8 scripts/check_repo.py
+```
+
+**完整检查（需要 FFmpeg/ffprobe 与 libx264/AAC）**：
+
+```powershell
+python -B -X utf8 scripts/check_repo.py --full
+```
+
+完整测试会在临时目录生成可解码的测试视频，验证正常与失败流程；不会修改已有工程，也不会访问网络。
+
+### 2. DeepSeek Harness 安装位置
+
+将完整的 `xumu-vibe-video-creation-workflow` 文件夹复制到 Harness 技能目录。Windows 默认位置：
+
+```text
+%USERPROFILE%\.dsh\skills\xumu-vibe-video-creation-workflow\
+```
+
+确认该目录下能直接看到 `SKILL.md`，并保留 `.gitignore`、`.github`、`scripts`、`config`、`references`、`templates`、`schemas`、`tests` 与隐藏文件。不要只复制 `SKILL.md`；验证已安装副本：
 
 ```powershell
 $env:PYTHONUTF8 = '1'
@@ -95,9 +120,48 @@ $skill = Join-Path $HOME '.dsh/skills/xumu-vibe-video-creation-workflow'
 python -B -X utf8 "$skill/scripts/check_repo.py" --full
 ```
 
-如果你修改了源码，请在仓库根目录运行 `python -B -X utf8 scripts/check_repo.py --full`，确保检查的是当前源码。
+### 3. 实际渲染引擎（按项目探测，不是固定安装全部）
 
-完整测试在临时目录生成可解码的视频，使用模拟回复和审片记录验证正常流程与失败情形。测试不改已有工程。技术检查通过后，真实项目仍需用户确认与独立看片。
+本技能包**不包含**渲染引擎，也不自动安装、下载或购买它们。实际项目在阶段 3/4 用 `probe_toolchain.py` 探测本机，写入项目 `capabilities.json` 与 `toolchain_plan.json`；只有探测到且获批的引擎才可路由。
+
+| 引擎/工具 | 额外环境依赖 | 典型用途 | 许可/费用提示 |
+| --- | --- | --- | --- |
+| **HyperFrames** | Node.js（建议 18+）、Chrome/Chromium 无头环境；本机 `hyperframes` 命令或可用的 Node 包路径 | 默认主时间线；HTML/CSS/SVG/Canvas/GSAP、2D/2.5D 动字、图表、转场、字幕 | Apache-2.0；首次使用先 `probe_toolchain.py` 实测 |
+| **Remotion** | Node.js、npm/React 工程、Chromium/Chrome Headless Shell | 复用 React 组件/复杂 UI 的备选主时间线 | 个人/小团队 MIT；**>3 人公司商业使用需授权** |
+| **Three.js** | Node.js（用于模块验证）、浏览器/无头浏览器 WebGL；或嵌入 HyperFrames 的 canvas | 3D/2.5D 空间、相机、景深、shader、粒子、3D 模型、强立体 hero | MIT |
+| **Blender** | 独立安装的 `blender`/`blender.exe`（通常 CPU/GPU 渲染资源较高） | 离线高保真 3D hero、光线追踪、体积光、物理/流体、复杂材质；预渲为 PNG 序列/带透明通道素材 | GPL；输出与脚本义务按其许可核对；不默认安装 |
+| **Canvas 2D / Canvas 2.5D** | 浏览器或无头 Chrome；无需额外 3D 包 | 程序化 2D 图形、数据可视化、粒子、纹理；Canvas 2.5D 需 ≥3 个独立视差层、遮挡/景深/体积光与相机 2D 变换 | 浏览器原生 |
+| **WebGL / WebGPU** | 无头 Chrome/Chromium 的 GPU/软件渲染支持；**WebGPU 仅本机实测支持时启用**，否则回退 WebGL/Canvas/预渲 | 原生 WebGL 着色器、实例化、强立体 hero；WebGPU 高密度粒子/实例化 | 开放标准；实际兼容性以 `probe_toolchain.py` 结果为准 |
+| **fframes / kinetograph / VideoFlow** | 本机已安装的对应命令/包（不是本技能内置） | 高性能程序化渲染/动效/代码视频备选引擎 | 分别按项目许可（如 MIT/Apache-2.0）；需对本项目试拍后采用 |
+| **GSAP / SVG / Canvas** | 浏览器/主时间线环境；GSAP 使用本机 vendored 或已批准版本 | 子层动效、矢量图形、描边/变形、时间线动画 | 按实际版本许可 |
+| **Custom / Other** | 自研或第三方工具，由导演在 `toolchain_plan.json` 说明版本、许可、命令与 fallback | 特殊场景 | 必须经许可与可重复性核对 |
+
+**重要**：`check_project_bundle.py` 只接受已知引擎标识（`hyperframes / remotion / threejs / blender / canvas2d / canvas25d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg / other`）；主时间线可用 `hyperframes / remotion / threejs / blender / canvas2d / canvas25d / webgl / webgpu / fframes / kinetograph / videoflow / custom`。未安装或未授权的引擎不得写进可用路线。
+
+### 4. 典型运行环境
+
+- **快速创作/校验**：Python 3.10+ 即可运行结构检查、工作流状态与关卡校验；不需要 Node、Chrome、Blender 或第三方 Python 包。
+- **带媒体实测的完整流程**：再加 FFmpeg、ffprobe（含 libx264 与 AAC），以及至少一个本机可用渲染引擎（默认 HyperFrames 路线需要 Node + Chrome/Chromium）。
+- **高质量 3D/离线 hero**：按需安装 Blender；需要 GPU 时由本机探测决定，不能用“安装了 Blender”假设渲染一定可用。
+- **磁盘/内存**：渲染前在 `00_brief/budget_preflight.json` 记录预计帧数、时长、重试次数、磁盘与 CPU/GPU 情况；建议至少预留 10 GB 可用磁盘（具体以项目预算为准），4K/60fps/多次重渲需更多。
+- **网络与 API Key**：核心工作流与全部校验脚本均可离线运行；使用外部 AI/TTS/素材 API 时才需要对应服务凭据，凭据由宿主环境持有，不写入仓库、项目文件、日志或 README。未经用户批准不得付费、下载或安装。
+
+### 5. 项目级探测与环境记录
+
+开始真实项目时先检查本机能力：
+
+```powershell
+python -B -X utf8 "$skill/scripts/probe_toolchain.py" "$project" --search-root "D:\dsh_workspace\多模态任务"
+```
+
+探测结果只代表“找到某工具/版本”，不代表镜头效果或 WebGL 支持已通过；仍需按流程做正常版/取消触发版试拍并记录在 `toolchain_plan.json` / `trials.json`。项目环境、版本、路径和探测时间写入 `capabilities.json`、`workflow.lock.json` 与 `budget_preflight.json`。
+
+### 6. 可选工具（不构成最低依赖）
+
+- `PySceneDetect`、`TransNetV2`、`OmniShotCut`、`PaddleOCR`、`Tesseract`：真实切点检测、OCR 可读性检查；未安装时按流程使用 ffmpeg 抽帧/人工复核。
+- `IndexTTS / Frank-V1`、`Kokoro`、`CosyVoice`、`Fish-Speech` 等 TTS：需要口播时按用户已选音色安装/调用；默认不自动安装或下载。
+- 本机字体（Noto Sans/Serif SC、文楷等）、图标、纹理、BGM/SFX 素材：需自行核实许可并放在项目素材目录；字体禁止依赖运行时联网加载。
+- 其他场景检测、音频处理或模型工具：只在阶段 4 通过探测、许可与试拍后采用，不写入本技能最低环境要求。
 
 ## 新建、恢复与排错
 
